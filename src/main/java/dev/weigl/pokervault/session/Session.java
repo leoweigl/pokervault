@@ -64,4 +64,27 @@ public class Session {
             return "BREAKEVEN";
         }
     }
+
+    public Session(String gameType, double buyIn, double cashOut) {
+        if(buyIn < 0){
+            throw new IllegalArgumentException("BuyIn must be >= 0");
+        }
+        if(cashOut < 0){
+            throw new IllegalArgumentException("CashOut must be >= 0");
+        }
+
+        if (gameType == null || gameType.isBlank()){
+            gameType = "UNKNOWN";
+        }
+        
+        setGameType(gameType);
+        setBuyIn(buyIn);
+        setCashOut(cashOut);
+    }
+
+    protected Session(){
+        // for JPA
+    }
+
+
 }
