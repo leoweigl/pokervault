@@ -47,11 +47,21 @@ public class Session {
         calculateProfit();
     }
 
-    public void calculateProfit() {
-        profit = this.cashOut - this.buyIn;
+    private void calculateProfit() {
+        this.profit = this.cashOut - this.buyIn;
     }
 
     public boolean isWinningSession() {
         return profit > 0;
+    }
+
+    public String getResultLabel() {
+        if (profit > 0){
+            return "WIN";
+        }else if(profit < 0){
+            return "LOSS";
+        }else{
+            return "BREAKEVEN";
+        }
     }
 }
