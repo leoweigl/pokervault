@@ -1,7 +1,9 @@
 package dev.weigl.pokervault;
 
 import dev.weigl.pokervault.session.Session;
+import dev.weigl.pokervault.session.SessionCreateRequest;
 import dev.weigl.pokervault.session.SessionRepository;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,7 +19,12 @@ public class SessionController {
     }
 
     @PostMapping
-    public Session create(@RequestBody Session session){
+    public Session create(@RequestBody @Valid SessionCreateRequest request){
+        Session session = new Session(
+                request.getGameType(),
+                request.getBuyIn(),
+                request.getCashOut()
+        );
         return repository.save(session);
     }
 

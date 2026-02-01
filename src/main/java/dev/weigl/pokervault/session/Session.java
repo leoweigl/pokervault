@@ -3,6 +3,7 @@ package dev.weigl.pokervault.session;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
 
 @Entity
 public class Session {
@@ -10,10 +11,10 @@ public class Session {
     @Id
     @GeneratedValue
     private Long id;
-
     private String gameType;
     private double buyIn;
     private double cashOut;
+    @Transient
     private double profit;
 
     // Getter & Setter
@@ -51,6 +52,10 @@ public class Session {
         this.profit = this.cashOut - this.buyIn;
     }
 
+    public double getProfit(){
+        return profit;
+    }
+
     public boolean isWinningSession() {
         return profit > 0;
     }
@@ -76,7 +81,7 @@ public class Session {
         if (gameType == null || gameType.isBlank()){
             gameType = "UNKNOWN";
         }
-        
+
         setGameType(gameType);
         setBuyIn(buyIn);
         setCashOut(cashOut);
