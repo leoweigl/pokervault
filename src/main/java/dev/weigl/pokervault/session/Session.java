@@ -14,6 +14,7 @@ public class Session {
     private String gameType;
     private double buyIn;
     private double cashOut;
+    private double profit;
 
     // Getter & Setter
     public Long getId(){
@@ -34,6 +35,7 @@ public class Session {
 
     public void setBuyIn(double buyIn){
         this.buyIn = buyIn;
+        calculateProfit();
     }
 
     public double getCashOut(){
@@ -42,5 +44,14 @@ public class Session {
 
     public void setCashOut(double cashOut){
         this.cashOut = cashOut;
+        calculateProfit();
+    }
+
+    public void calculateProfit() {
+        profit = this.cashOut - this.buyIn;
+    }
+
+    public boolean isWinningSession() {
+        return profit > 0;
     }
 }
