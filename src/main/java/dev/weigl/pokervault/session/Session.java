@@ -11,11 +11,10 @@ public class Session {
     @Id
     @GeneratedValue
     private Long id;
+
     private String gameType;
     private double buyIn;
     private double cashOut;
-    @Transient
-    private double profit;
 
     // Getter & Setter
     public Long getId(){
@@ -36,7 +35,6 @@ public class Session {
 
     public void setBuyIn(double buyIn){
         this.buyIn = buyIn;
-        calculateProfit();
     }
 
     public double getCashOut(){
@@ -45,29 +43,22 @@ public class Session {
 
     public void setCashOut(double cashOut){
         this.cashOut = cashOut;
-        calculateProfit();
-    }
-
-    private void calculateProfit() {
-        this.profit = this.cashOut - this.buyIn;
     }
 
     public double getProfit(){
-        return profit;
+        return this.cashOut - this.buyIn;
     }
 
     public boolean isWinningSession() {
-        return profit > 0;
+        return getProfit() > 0;
     }
 
-    public String getResultLabel() {
-        if (profit > 0){
-            return "WIN";
-        }else if(profit < 0){
-            return "LOSS";
-        }else{
-            return "BREAKEVEN";
-        }
+    public SessionResult getResult(){
+        double profit = getProfit();
+
+        if (profit > 0) return SessionResult.WIN;
+        if (profit < 0) return SessionResult.LOSS;
+        return SessionResult.BREAKEVEN;
     }
 
     public Session(String gameType, double buyIn, double cashOut) {
@@ -90,6 +81,4 @@ public class Session {
     protected Session(){
         // for JPA
     }
-
-
 }
