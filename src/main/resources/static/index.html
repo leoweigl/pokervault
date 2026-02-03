@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
     <title>Pokervault Application</title>
 </head>
 <body>
     <h1>Add new Session</h1>
 
-    <form id="sessionForm">
-        <label>Game Type: <input type="text" id="gameType"></label><br>
-        <label>Buy In: <input type="number" id="buyIn"></label><br>
-        <label>Cash Out: <input type="number" id="cashOut"></label><br>
-        <button type="submit">Speichern</button>
+    <form id="sessionForm" autocomplete="off">
+        <p><label>Game Type: <input type="text" id="gameType" class="sessionInput" placeholder="NL.10"></label></p>
+        <p><label>Buy In: <input type="number" id="buyIn" class="sessionInput" placeholder="10.00"> $</label></p>
+        <p><label>Cash Out: <input type="number" id="cashOut" class="sessionInput" placeholder="42.00"> $</label></p>
+        <button type="submit" id="btnSession">Speichern</button>
     </form>
 
     <h2>Ergebnis</h2>

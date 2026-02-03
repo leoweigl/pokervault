@@ -1,0 +1,28 @@
+body {
+    background-color: rgb(11, 11, 29);
+    color: white;
+    font-family: Consolas;
+    padding: 30px;
+}
+
+label {
+    font-size: 20px;
+}
+
+.sessionInput{
+    color: black;
+    font-size: 20px;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#btnSession{
+    padding: 15px;
+    background-color: #000000;
+    color: white;
+    font-family: Consolas;
+    font-size: 20px;
+    width: auto;
+    height: auto;
+    border: 6px outset;
+}
