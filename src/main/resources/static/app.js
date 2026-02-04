@@ -1,3 +1,5 @@
+loadStats();
+
 document.getElementById('sessionForm').addEventListener('submit', async function(e){
     e.preventDefault();
 
@@ -15,8 +17,19 @@ document.getElementById('sessionForm').addEventListener('submit', async function
         });
 
         const result = await response.json();
+        loadStats();
         document.getElementById('result').textContent = JSON.stringify(result, null, 2);
     } catch (err) {
         document.getElementById('result').textContent = 'Error: ' + err;
     }
 });
+
+async function loadStats() {
+    try {
+        const statsResponse = await fetch('/api/sessions/stats', {});
+        const statsResult = await statsResponse.json();
+        document.getElementById('stats').textContent = JSON.stringify(statsResult, null, 2);
+    } catch (err) {
+        document.getElementById('stats').textContent = 'Error: ' + err;
+    }
+}
