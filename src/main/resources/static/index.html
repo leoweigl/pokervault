@@ -12,15 +12,23 @@
         <p><label>Game Type: <input type="text" id="gameType" class="sessionInput" placeholder="NL.10"></label></p>
         <p><label>Buy In: <input type="number" id="buyIn" class="sessionInput" placeholder="10.00" step="0.01"> $</label></p>
         <p><label>Cash Out: <input type="number" id="cashOut" class="sessionInput" placeholder="42.00" step="0.01"> $</label></p>
-        <button type="submit" id="btnSession">Speichern</button>
+        <button type="submit" id="btnSession">Submit</button>
     </form>
 
     <h2>Result</h2>
-    <pre id="result"></pre>
+    <!--pre id="result"></pre-->
+    <p>Game Type: <span class="resultLabel" id="gameTypeResult"></span></p>
+    <p>Buy In: <span class="resultLabel" id="buyInResult"></span></p>
+    <p>Cash Out: <span class="resultLabel" id="cashOutResult"></span></p>
+    <p>Profit: <span class="resultLabel" id="profitResult"></span></p>
 
     <h2>Stats</h2>
-    <pre id="stats"></pre>
+    <!--pre id="stats"></pre-->
+    <p>Total Sessions: <span class="statsLabel" id="totalSessions"></span></p>
+    <p>Total Profit: <span class="statsLabel" id="totalProfit"></span></p>
+    <p>Win Rate: <span class="statsLabel" id="winRate"></span></p>
+    <p></p>
 
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
 </body>
 </html>
