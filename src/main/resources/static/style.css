@@ -1,32 +1,114 @@
 body {
-    background-color: rgb(11, 11, 29);
+    background-image: linear-gradient(to bottom, #282f3f, #0e1116);
     color: white;
-    font-family: Consolas;
-    padding: 30px;
+    font-family: Consolas, monospace;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
 }
 
-label {
-    font-size: 20px;
+.page{
+    position: relative;
+    padding: 30px;
+    z-index: 1;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 12px;
+    border: 2px solid rgba(255,255,255,0.08);
+    box-shadow:
+            inset 0 0 40px rgba(0,0,0,0.8),
+            0 0 60px rgba(0,0,0,0.9);
+    pointer-events: none;
+    z-index: 0;
+}
+
+h1 {
+    font-size: 36px;
+    text-shadow: 8px 8px 12px black;
+    text-decoration: underline #00ff80;
+    text-align: left;
+}
+
+h2 {
+    font-size: 28px;
+    text-shadow: 2px 2px 6px black;
 }
 
 .sessionInput{
     color: black;
-    font-size: 20px;
+    background-color: #d5d8e0;
+    font-size: 18px;
     border-radius: 10px;
+    border: 6px outset #ffffff;
     padding: 10px;
 }
 
+#sessionForm{
+    font-size: 18px;
+}
+
 #btnSession{
-    padding: 15px;
-    background-color: #000000;
-    color: white;
-    font-family: Consolas;
+    font-family: Consolas, monospace;
+    width: 220px;
+    cursor: pointer;
+    height: 50px;
     font-size: 20px;
-    width: auto;
+    border: 8px outset;
+    margin-bottom: 16px;
+    outline-style: solid;
+    outline-color: black;
+    opacity: 1;
+    box-shadow: none;
+    transition: 0.15s ease;
+    transform-origin: center;
+    will-change: transform;
+    border-radius: 2px;
+    background: linear-gradient(to bottom right, #ffffff, #9d9d9d);
+}
+#btnSession:hover:not(.result){
+    /*box-shadow: 4px 4px 8px white;*/
+    background: linear-gradient(to bottom right, #000000, rgba(0, 0, 0, 0.3));
+    color: white;
+}
+#btnSession:active:not(.result){
+    transform: scale(0.975);
+    opacity: 1;
+}
+#btnSession:hover{background-color: white; color: black; transition: 0.2s ease}
+
+#outputDiv{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.outputPart{
+    border-top: 2px solid white;
+    font-size: 18px;
+    width: 400px;
+    position: relative;
+    background-image: linear-gradient(to bottom, rgba(14, 17, 22, 0.502), rgba(40, 47, 63, 0.394));
+    border: 2px solid rgba(255, 255, 255, 0.491);
+    border-radius: 4px;
+    padding: 28px 16px 16px;
     height: auto;
-    border: 6px outset;
+    text-align: left;
+    margin-left: 8px;
+    box-shadow: 12px 16px 4px rgba(0, 0, 0, 0.5);
 }
 
 #profitResult.win, #totalProfit.win {color: #20ff59;}
 #profitResult.loss, #totalProfit.loss {color: #ef0050;}
-#profitResult.breakeven, #totalProfit.breakeven {color: #877fff;}
+
+.footer {
+    margin-top: 48px;
+    padding-top: 12px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}

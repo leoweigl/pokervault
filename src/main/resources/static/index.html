@@ -6,6 +6,7 @@
     <title>Pokervault Application</title>
 </head>
 <body>
+<div class="page">
     <h1>Add new Session</h1>
 
     <form id="sessionForm" autocomplete="off">
@@ -15,20 +16,28 @@
         <button type="submit" id="btnSession">Submit</button>
     </form>
 
-    <h2>Result</h2>
-    <!--pre id="result"></pre-->
-    <p>Game Type: <span class="resultLabel" id="gameTypeResult"></span></p>
-    <p>Buy In: <span class="resultLabel" id="buyInResult"></span></p>
-    <p>Cash Out: <span class="resultLabel" id="cashOutResult"></span></p>
-    <p>Profit: <span class="resultLabel" id="profitResult"></span></p>
+    <div id="outputDiv">
 
-    <h2>Stats</h2>
-    <!--pre id="stats"></pre-->
-    <p>Total Sessions: <span class="statsLabel" id="totalSessions"></span></p>
-    <p>Total Profit: <span class="statsLabel" id="totalProfit"></span></p>
-    <p>Win Rate: <span class="statsLabel" id="winRate"></span></p>
-    <p></p>
+        <h2>Result</h2>
+        <div class="outputPart" id="resultDiv">
+            <p class="resultLabel">Game Type: <span id="gameTypeResult"></span></p>
+            <p class="resultLabel">Buy In: <span id="buyInResult"></span></p>
+            <p class="resultLabel">Cash Out: <span id="cashOutResult"></span></p>
+            <p class="resultLabel">Profit: <span id="profitResult"></span></p>
+        </div>
 
-    <script src="app.js" defer></script>
+        <h2>Stats</h2>
+        <div class="outputPart" id="statsDiv">
+            <p>Total Sessions: <span class="statsLabel" id="totalSessions"></span></p>
+            <p>Total Profit: <span class="statsLabel" id="totalProfit"></span></p>
+            <p>Win Rate: <span class="statsLabel" id="winRate"></span></p>
+        </div>
+
+    </div>
+    <footer class="footer">
+        Pokervault Application • v0.0.0
+    </footer>
+</div>
+<script src="app.js" defer></script>
 </body>
 </html>
