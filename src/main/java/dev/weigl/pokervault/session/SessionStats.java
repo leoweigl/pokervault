@@ -1,5 +1,4 @@
-package dev.weigl.pokervault;
-import dev.weigl.pokervault.session.Session;
+package dev.weigl.pokervault.session;
 
 public class SessionStats {
     private int totalSessions;

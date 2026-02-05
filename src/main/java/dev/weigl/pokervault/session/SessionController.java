@@ -1,11 +1,9 @@
-package dev.weigl.pokervault;
+package dev.weigl.pokervault.session;
 
-import dev.weigl.pokervault.session.Session;
-import dev.weigl.pokervault.session.SessionCreateRequest;
-import dev.weigl.pokervault.session.SessionRepository;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -19,18 +17,23 @@ public class SessionController {
     }
 
     @PostMapping
-    public Session create(@RequestBody @Valid SessionCreateRequest request){
+    public SessionResponse create(@RequestBody @Valid SessionCreateRequest request){
         Session session = new Session(
                 request.getGameType(),
                 request.getBuyIn(),
                 request.getCashOut()
         );
-        return repository.save(session);
+        return new SessionResponse(repository.save(session));
     }
 
     @GetMapping
-    public List<Session> all(){
-        return repository.findAll();
+    public List<SessionResponse> all(){
+        List<Session> sessions = repository.findAll();
+        List<SessionResponse> responses = new ArrayList<>();
+        for (Session s : sessions){
+            responses.add(new SessionResponse(s));
+        }
+        return responses;
     }
 
     @GetMapping("/stats")
