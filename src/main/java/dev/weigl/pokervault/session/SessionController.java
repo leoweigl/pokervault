@@ -19,6 +19,7 @@ public class SessionController {
     @PostMapping
     public SessionResponse create(@RequestBody @Valid SessionCreateRequest request){
         Session session = new Session(
+                request.getSessionDate(),
                 request.getGameType(),
                 request.getBuyIn(),
                 request.getCashOut()

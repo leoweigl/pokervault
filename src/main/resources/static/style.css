@@ -102,6 +102,7 @@ h2 {
 
 #profitResult.win, #totalProfit.win {color: #20ff59;}
 #profitResult.loss, #totalProfit.loss {color: #ef0050;}
+#profitResult.breakeven, #totalProfit.breakeven {color: #4946ff;}
 
 .footer {
     margin-top: 48px;

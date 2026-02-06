@@ -1,7 +1,10 @@
 package dev.weigl.pokervault.session;
 
+import java.time.LocalDateTime;
+
 public class SessionResponse {
     private Long id;
+    private LocalDateTime sessionDate;
     private String gameType;
     private double buyIn;
     private double cashOut;
@@ -15,6 +18,10 @@ public class SessionResponse {
     public void setId(Long id){
         this.id = id;
     }
+
+    public LocalDateTime getSessionDate(){ return this.sessionDate; }
+
+    public void setSessionDate(LocalDateTime sessionDate){ this.sessionDate = sessionDate; }
 
     public String getGameType(){
         return this.gameType;
@@ -58,6 +65,7 @@ public class SessionResponse {
 
     public SessionResponse(Session session){
         this.id = session.getId();
+        this.sessionDate = session.getSessionDate();
         this.gameType = session.getGameType();
         this.buyIn = session.getBuyIn();
         this.cashOut = session.getCashOut();

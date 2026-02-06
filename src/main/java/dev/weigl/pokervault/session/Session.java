@@ -4,6 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Transient;
+import org.springframework.cglib.core.Local;
+
+import java.time.LocalDateTime;
 
 @Entity
 public class Session {
@@ -12,6 +15,7 @@ public class Session {
     @GeneratedValue
     private Long id;
 
+    private LocalDateTime sessionDate;
     private String gameType;
     private double buyIn;
     private double cashOut;
@@ -28,6 +32,10 @@ public class Session {
     public void setGameType(String gameType){
         this.gameType = gameType;
     }
+
+    public LocalDateTime getSessionDate(){ return this.sessionDate; }
+
+    public void setSessionDate(LocalDateTime sessionDate){ this.sessionDate = sessionDate; }
 
     public double getBuyIn(){
         return buyIn;
@@ -61,7 +69,7 @@ public class Session {
         return SessionResult.BREAKEVEN;
     }
 
-    public Session(String gameType, double buyIn, double cashOut) {
+    public Session(LocalDateTime sessionDate, String gameType, double buyIn, double cashOut) {
         if(buyIn < 0){
             throw new IllegalArgumentException("BuyIn must be >= 0");
         }
@@ -73,6 +81,7 @@ public class Session {
             gameType = "UNKNOWN";
         }
 
+        setSessionDate(sessionDate);
         setGameType(gameType);
         setBuyIn(buyIn);
         setCashOut(cashOut);

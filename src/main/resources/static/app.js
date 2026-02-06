@@ -38,6 +38,7 @@ document.getElementById('sessionForm').addEventListener('submit', async function
     e.preventDefault();
 
     const data = {
+        sessionDate: document.getElementById('sessionDate').value,
         gameType: document.getElementById('gameType').value,
         buyIn: parseFloat(document.getElementById('buyIn').value),
         cashOut: parseFloat(document.getElementById('cashOut').value)
@@ -52,7 +53,12 @@ document.getElementById('sessionForm').addEventListener('submit', async function
 
         const result = await response.json();
 
-        // document.getElementById('result').textContent = JSON.stringify(result, null, 2);
+        let sessionDateText = new Date(result.sessionDate).toLocaleString("de-DE", {
+            dateStyle: 'short',
+            timeStyle: 'short'
+        });
+
+        document.getElementById('sessionDateResult').textContent = sessionDateText;
         document.getElementById('gameTypeResult').textContent = result.gameType;
         document.getElementById('buyInResult').textContent = `${round(result.buyIn)} $`;
         document.getElementById('cashOutResult').textContent = `${round(result.cashOut)} $`;
@@ -68,3 +74,9 @@ document.getElementById('sessionForm').addEventListener('submit', async function
 });
 
 loadStats();
+
+document.addEventListener('DOMContentLoaded', function () {
+    const now = new Date();
+    const dateTimeLocal = now.toISOString().slice(0, 16);
+    document.getElementById('sessionDate').value = dateTimeLocal;
+});

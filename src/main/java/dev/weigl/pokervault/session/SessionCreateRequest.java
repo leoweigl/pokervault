@@ -1,14 +1,23 @@
 package dev.weigl.pokervault.session;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+import java.time.LocalDateTime;
+
 public class SessionCreateRequest {
+    @NotNull
+    private LocalDateTime sessionDate;
     @NotBlank
     private String gameType;
     @Positive
     private double buyIn;
     @Positive
     private double cashOut;
+
+    public void setSessionDate(LocalDateTime sessionDate){ this.sessionDate = sessionDate; }
+
+    public LocalDateTime getSessionDate() { return this.sessionDate; }
 
     public void setGameType(String gameType){
         if (gameType == null || gameType.isBlank()){
@@ -37,7 +46,8 @@ public class SessionCreateRequest {
         return cashOut;
     }
 
-    public SessionCreateRequest(String gameType, double buyIn, double cashOut){
+    public SessionCreateRequest(LocalDateTime sessionDate, String gameType, double buyIn, double cashOut){
+        setSessionDate(sessionDate);
         setGameType(gameType);
         setBuyIn(buyIn);
         setCashOut(cashOut);
