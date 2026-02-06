@@ -38,30 +38,77 @@ h2 {
     text-shadow: 2px 2px 6px black;
 }
 
-.sessionInput{
-    color: black;
-    background-color: #d5d8e0;
-    font-size: 18px;
-    border-radius: 10px;
-    border: 6px outset #ffffff;
-    padding: 10px;
+#inputDiv{
+    width: 40%;
+    margin-inline: auto;
+    align-content: center;
 }
 
 #sessionForm{
-    margin-inline: 30px;
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     font-size: 18px;
-    width: auto;
-    align-content: center;
-    justify-content: center;
+}
+
+#sessionForm p {
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    background-image: linear-gradient(to bottom, rgba(0, 255, 128, 0.05), rgba(0, 255, 128, 0.1));
+    display: grid;
+    grid-template-columns: 25% 60% 15%;
+    align-items: center;
+    gap: 8px;
+    padding-left: 20px;
+    padding-block: 10px;
+    margin-block: 8px;
+    border-radius: 8px;
+    border-block: 2px solid rgb(0, 0, 0);
+    border-inline: 12px solid rgb(0, 0, 0);
+    box-shadow: 8px 12px 12px rgba(0, 0, 0, 0.5);
+}
+
+#sessionForm input {
+    font-family: Consolas, monospace;
+    text-transform: uppercase;
+    color: white;
+    font-size: 18px;
+    background-color: transparent;
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+    border-block: 2px solid rgba(255, 255, 255, 0.5);
+    border-inline: 4px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    margin-block: 8px;
+    padding-inline: 1%;
+}
+
+#sessionForm input:hover {
+    border-color: #00ff80;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0, 255, 128, 0.5);
+}
+
+#sessionForm input:focus {
+    border-color: #00ff80;
+    outline: none;
+    cursor: text;
+    box-shadow: 0 0 8px rgba(0, 255, 128, 0.5);
 }
 
 #btnSession{
+    align-self: center;
     font-family: Consolas, monospace;
-    width: 220px;
     cursor: pointer;
-    height: 50px;
+    width: 30%;
+    height: 54px;
     font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
     border: 8px outset;
     margin-bottom: 16px;
     outline-style: solid;
@@ -71,11 +118,11 @@ h2 {
     transition: 0.15s ease;
     transform-origin: center;
     will-change: transform;
-    border-radius: 2px;
-    background: linear-gradient(to bottom right, #ffffff, #9d9d9d);
+    border-radius: 8px;
+    background: linear-gradient(to bottom right, #ffffff, #8d8d8d);
 }
 #btnSession:hover:not(.result){
-    /*box-shadow: 4px 4px 8px white;*/
+    box-shadow: 4px 4px 8px white;
     background: linear-gradient(to bottom right, #000000, rgba(0, 0, 0, 0.3));
     color: white;
 }
@@ -88,7 +135,7 @@ h2 {
 #outputDiv{
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 40px;
 }
 
 .outputPart{
@@ -96,11 +143,10 @@ h2 {
     position: relative;
     background-image: linear-gradient(to bottom, rgba(14, 17, 22, 0.502), rgba(40, 47, 63, 0.394));
     border: 2px solid rgba(255, 255, 255, 0.491);
-    border-radius: 4px;
+    border-radius: 28px;
     padding: 8px 16px 16px;
     height: auto;
     text-align: left;
-    margin-left: 8px;
     box-shadow: 12px 16px 4px rgba(0, 0, 0, 0.5);
 }
 
@@ -119,18 +165,32 @@ h2 {
 }
 
 .dashboard-top {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 20px
+    width: 100%;
+    margin-inline: auto;
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
 }
 
-#historyDiv {
-    width: 100%;
+#inputDiv{
+    margin-inline: auto;
+}
+
+#historyOuterDiv {
     margin-top: 20px;
+    padding-block: 20px;
+    padding-inline: 4px
+}
+
+#historyInnerDiv{
+    width: 90%;
+    margin-inline: auto;
+    padding-bottom: 20px;
 }
 
 table {
     width: 100%;
+    margin-inline: auto;
     border-collapse: collapse;
     margin-top: 10px;
 }
@@ -151,4 +211,10 @@ th {
 
 tr:hover {
     background-color: rgba(255, 255, 255, 0.05);
+}
+
+#outerDashboard{
+    width: 90%;
+    max-width: 2000px;
+    margin-inline: auto;
 }
