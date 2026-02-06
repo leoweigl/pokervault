@@ -12,7 +12,34 @@ async function loadStats() {
         const displayWinRate = statsResult.winRate * 100;
         document.getElementById('winRate').textContent = `${round(displayWinRate)} %`;
     } catch (err) {
-        document.getElementById('stats').textContent = 'Error: ' + err;
+        document.getElementById('statsError').textContent = 'Error: ' + err;
+    }
+}
+
+async function loadHistory(){
+    try {
+        const historyResponse = await fetch('api/sessions');
+        const historyResult = await historyResponse.json();
+
+        const table = document.getElementById('historyTableBody');
+        table.innerHTML = "";
+
+        for (let r of historyResult){
+            let sessionDateText = new Date(r.sessionDate).toLocaleString("de-DE", {
+                dateStyle: 'short',
+                timeStyle: 'short'
+            });
+            table.innerHTML +=
+                `<tr>
+                    <td>${sessionDateText}</td>
+                    <td>${r.gameType}</td>
+                    <td>${round(r.buyIn)} $</td>
+                    <td>${round(r.cashOut)} $</td>
+                    <td>${round(r.profit)} $</td>
+                </tr>`
+        }
+    } catch (err) {
+        document.getElementById('historyError').textContent = 'Error: ' + err;
     }
 }
 
@@ -68,12 +95,14 @@ document.getElementById('sessionForm').addEventListener('submit', async function
         colorProfit(result.profit, profitLabel);
 
         loadStats();
+        loadHistory();
     } catch (err) {
-        document.getElementById('result').textContent = 'Error: ' + err;
+        document.getElementById('resultError').textContent = 'Error: ' + err;
     }
 });
 
 loadStats();
+loadHistory();
 
 document.addEventListener('DOMContentLoaded', function () {
     const now = new Date();
