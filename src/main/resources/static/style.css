@@ -9,7 +9,8 @@ body {
 
 .page{
     position: relative;
-    padding: 30px;
+    padding-block: 40px;
+    padding-inline: 120px;
     z-index: 1;
 }
 
@@ -47,7 +48,12 @@ h2 {
 }
 
 #sessionForm{
+    margin-inline: 30px;
+    display: grid;
     font-size: 18px;
+    width: auto;
+    align-content: center;
+    justify-content: center;
 }
 
 #btnSession{
@@ -81,19 +87,17 @@ h2 {
 
 #outputDiv{
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    flex-direction: column;
+    gap: 30px;
 }
 
 .outputPart{
-    border-top: 2px solid white;
     font-size: 18px;
-    width: 400px;
     position: relative;
     background-image: linear-gradient(to bottom, rgba(14, 17, 22, 0.502), rgba(40, 47, 63, 0.394));
     border: 2px solid rgba(255, 255, 255, 0.491);
     border-radius: 4px;
-    padding: 28px 16px 16px;
+    padding: 8px 16px 16px;
     height: auto;
     text-align: left;
     margin-left: 8px;
@@ -112,4 +116,39 @@ h2 {
     text-align: center;
     letter-spacing: 1px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dashboard-top {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px
+}
+
+#historyDiv {
+    width: 100%;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+th {
+    background-color: rgba(0, 255, 128, 0.1);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
 }

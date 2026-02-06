@@ -9,52 +9,58 @@
 <div class="page">
     <h1>Add new Session</h1>
 
-    <form id="sessionForm" autocomplete="off">
-        <p><label>Date: <input type="datetime-local" id="sessionDate" required class="sessionInput"></label></p>
-        <p><label>Game Type: <input type="text" id="gameType" required class="sessionInput" placeholder="NL.10"></label></p>
-        <p><label>Buy In: <input type="number" id="buyIn" class="sessionInput" required min="0" placeholder="10.00" step="0.01"> $</label></p>
-        <p><label>Cash Out: <input type="number" id="cashOut" class="sessionInput" required min="0" placeholder="42.00" step="0.01"> $</label></p>
-        <button type="submit" id="btnSession">Submit</button>
-    </form>
+    <div class="dashboard-top">
 
-    <div id="outputDiv">
+        <form id="sessionForm" autocomplete="off">
+            <p><label>Date: <input type="datetime-local" id="sessionDate" required class="sessionInput"></label></p>
+            <p><label>Game Type: <input type="text" id="gameType" required class="sessionInput" placeholder="NL.10"></label></p>
+            <p><label>Buy In: <input type="number" id="buyIn" class="sessionInput" required min="0" placeholder="10.00" step="0.01"> $</label></p>
+            <p><label>Cash Out: <input type="number" id="cashOut" class="sessionInput" required min="0" placeholder="42.00" step="0.01"> $</label></p>
+            <button type="submit" id="btnSession">Submit</button>
+        </form>
 
-        <div class="outputPart" id="resultDiv">
-            <h2>Result</h2>
-            <span id="resultError"></span>
-            <p class="resultLabel">Date: <span id="sessionDateResult"></span></p>
-            <p class="resultLabel">Game Type: <span id="gameTypeResult"></span></p>
-            <p class="resultLabel">Buy In: <span id="buyInResult"></span></p>
-            <p class="resultLabel">Cash Out: <span id="cashOutResult"></span></p>
-            <p class="resultLabel">Profit: <span id="profitResult"></span></p>
+        <div id="outputDiv">
+
+            <div class="outputPart" id="resultDiv">
+                <h2>Result</h2>
+                <span id="resultError"></span>
+                <p class="resultLabel">Date: <span id="sessionDateResult"></span></p>
+                <p class="resultLabel">Game Type: <span id="gameTypeResult"></span></p>
+                <p class="resultLabel">Buy In: <span id="buyInResult"></span></p>
+                <p class="resultLabel">Cash Out: <span id="cashOutResult"></span></p>
+                <p class="resultLabel">Profit: <span id="profitResult"></span></p>
+            </div>
+
+            <div class="outputPart" id="statsDiv">
+                <h2>Stats</h2>
+                <span id="statsError"></span>
+                <p>Total Sessions: <span class="statsLabel" id="totalSessions"></span></p>
+                <p>Total Profit: <span class="statsLabel" id="totalProfit"></span></p>
+                <p>Win Rate: <span class="statsLabel" id="winRate"></span></p>
+            </div>
+
         </div>
-
-        <div class="outputPart" id="statsDiv">
-            <h2>Stats</h2>
-            <span id="statsError"></span>
-            <p>Total Sessions: <span class="statsLabel" id="totalSessions"></span></p>
-            <p>Total Profit: <span class="statsLabel" id="totalProfit"></span></p>
-            <p>Win Rate: <span class="statsLabel" id="winRate"></span></p>
-        </div>
-
-        <div class="outputPart" id="historyDiv">
-            <h2>Session History</h2>
-            <span id="historyError"></span>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Game Type</th>
-                        <th>Buy In</th>
-                        <th>Cash Out</th>
-                        <th>Profit</th>
-                    </tr>
-                </thead>
-                <tbody id="historyTableBody"></tbody>
-            </table>
-        </div>
-
     </div>
+
+    <br>
+
+    <div class="outputPart" id="historyDiv">
+        <h2>Session History</h2>
+        <span id="historyError"></span>
+        <table>
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Game Type</th>
+                <th>Buy In</th>
+                <th>Cash Out</th>
+                <th>Profit</th>
+            </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+        </table>
+    </div>
+
     <footer class="footer">
         Pokervault Application • v0.0.0
     </footer>
