@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
     <title>Pokervault Application</title>
 </head>
 <body>
 <div class="page">
-    <h1>Add new Session</h1>
+    <h1>Pokervault - Know Your Roll</h1>
 
     <div id="outerDashboard">
         <div class="dashboard-top">
 
-            <div id="inputDiv">
+            <div class="dashboardContainer" id="inputDiv">
                 <form id="sessionForm" autocomplete="off">
+                    <h2>Input</h2>
                     <p>
                         <label>Date:</label>
                         <input type="datetime-local" id="sessionDate" required>
@@ -32,11 +34,12 @@
                     </p>
                     <button type="submit" id="btnSession">Submit</button>
                 </form>
+
             </div>
 
             <div id="outputDiv">
 
-                <div class="outputPart" id="resultDiv">
+                <div class="dashboardContainer" id="resultDiv">
                     <h2>Result</h2>
                     <span id="resultError"></span>
                     <p class="resultLabel">Date: <span id="sessionDateResult"></span></p>
@@ -46,7 +49,7 @@
                     <p class="resultLabel">Profit: <span id="profitResult"></span></p>
                 </div>
 
-                <div class="outputPart" id="statsDiv">
+                <div class="dashboardContainer" id="statsDiv">
                     <h2>Stats</h2>
                     <span id="statsError"></span>
                     <p>Total Sessions: <span class="statsLabel" id="totalSessions"></span></p>
@@ -60,7 +63,7 @@
 
         <br>
 
-        <div class="outputPart" id="historyOuterDiv">
+        <div class="dashboardContainer" id="historyOuterDiv">
             <div id="historyInnerDiv">
                 <h2>Session History</h2>
                 <span id="historyError"></span>

@@ -1,19 +1,11 @@
 body {
     background-image: linear-gradient(to bottom, #282f3f, #0e1116);
     color: white;
-    font-family: Consolas, monospace;
+    font-family: 'Noto Sans Mono', Consolas, monospace;
     justify-content: center;
     align-items: flex-start;
     min-height: 100vh;
 }
-
-.page{
-    position: relative;
-    padding-block: 40px;
-    padding-inline: 120px;
-    z-index: 1;
-}
-
 body::before {
     content: "";
     position: fixed;
@@ -25,32 +17,62 @@ body::before {
     pointer-events: none;
     z-index: 0;
 }
-
+.page{
+    position: relative;
+    padding-block: 40px;
+    padding-inline: 120px;
+    z-index: 1;
+}
 h1 {
     font-size: 36px;
     text-shadow: 8px 8px 12px black;
     text-decoration: underline #00ff80;
     text-align: left;
 }
-
 h2 {
     font-size: 28px;
-    text-shadow: 2px 2px 6px black;
+    text-shadow: 6px 4px 8px #000000;
 }
 
+.dashboardContainer{
+    font-size: 18px;
+    /*position: relative;*/
+    background-image: linear-gradient(to bottom, rgba(14, 17, 22, 0.502), rgba(40, 47, 63, 0.394));
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 28px;
+    padding: 8px 16px 16px;
+    height: auto;
+    text-align: left;
+    box-shadow: 8px 12px 12px rgba(0, 0, 0, 0.5);
+}
+#outerDashboard{
+    width: 90%;
+    max-width: 2000px;
+    margin-inline: auto;
+}
+.dashboard-top {
+    width: 100%;
+    margin-inline: auto;
+    display: flex;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
 #inputDiv{
-    width: 40%;
+    width: 50%;
     margin-inline: auto;
     align-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 28px;
 }
-
 #sessionForm{
+    width: 75%;
+    margin-inline: auto;
+    align-content: center;
     display: flex;
     flex-direction: column;
     gap: 8px;
     font-size: 18px;
 }
-
 #sessionForm p {
     font-size: 20px;
     text-transform: uppercase;
@@ -64,14 +86,19 @@ h2 {
     padding-left: 20px;
     padding-block: 10px;
     margin-block: 8px;
-    border-radius: 8px;
+    border-radius: 20px;
     border-block: 2px solid rgb(0, 0, 0);
     border-inline: 12px solid rgb(0, 0, 0);
-    box-shadow: 8px 12px 12px rgba(0, 0, 0, 0.5);
+    /*outline: 2px solid rgba(171, 171, 171, 0.1);*/
+    box-shadow: 10px 14px 12px rgba(0, 0, 0, 0.5);
+    transition: 0.2s ease;
+    outline: 2px solid rgba(255, 255, 255, 0);
 }
-
+#sessionForm p:hover{
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+}
 #sessionForm input {
-    font-family: Consolas, monospace;
+    font-family: 'Noto Sans Mono', Consolas, monospace;
     text-transform: uppercase;
     color: white;
     font-size: 18px;
@@ -85,74 +112,91 @@ h2 {
     margin-block: 8px;
     padding-inline: 1%;
 }
-
 #sessionForm input:hover {
     border-color: #00ff80;
     cursor: pointer;
     box-shadow: 0 0 8px rgba(0, 255, 128, 0.5);
 }
-
 #sessionForm input:focus {
     border-color: #00ff80;
     outline: none;
     cursor: text;
-    box-shadow: 0 0 8px rgba(0, 255, 128, 0.5);
-}
 
+}
 #btnSession{
+    font-family: 'Noto Sans Mono', Consolas, monospace;
     align-self: center;
-    font-family: Consolas, monospace;
     cursor: pointer;
     width: 30%;
-    height: 54px;
+    height: 48px;
     font-size: 20px;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: bold;
-    border: 8px outset;
-    margin-bottom: 16px;
-    outline-style: solid;
-    outline-color: black;
+    margin-top: 16px;
     opacity: 1;
-    box-shadow: none;
-    transition: 0.15s ease;
+    transition: 0.2s ease;
     transform-origin: center;
     will-change: transform;
-    border-radius: 8px;
-    background: linear-gradient(to bottom right, #ffffff, #8d8d8d);
-}
-#btnSession:hover:not(.result){
-    box-shadow: 4px 4px 8px white;
-    background: linear-gradient(to bottom right, #000000, rgba(0, 0, 0, 0.3));
-    color: white;
+    border-block: 4px solid rgb(0, 0, 0);
+    border-inline: 10px solid rgb(0, 0, 0);
+    border-radius: 32px;
+    background-image: linear-gradient(to bottom right, rgb(255, 255, 255), rgba(0, 0, 0, 0.5));
 }
 #btnSession:active:not(.result){
     transform: scale(0.975);
     opacity: 1;
 }
-#btnSession:hover{background-color: white; color: black; transition: 0.2s ease}
-
+#btnSession:hover{
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(0, 255, 128);
+    box-shadow: none;
+}
 #outputDiv{
+    width: 50%;
     display: flex;
     flex-direction: column;
     gap: 40px;
 }
-
-.outputPart{
-    font-size: 18px;
-    position: relative;
-    background-image: linear-gradient(to bottom, rgba(14, 17, 22, 0.502), rgba(40, 47, 63, 0.394));
-    border: 2px solid rgba(255, 255, 255, 0.491);
-    border-radius: 28px;
-    padding: 8px 16px 16px;
-    height: auto;
-    text-align: left;
-    box-shadow: 12px 16px 4px rgba(0, 0, 0, 0.5);
+#outputDiv div{
+    padding-left: 4%;
 }
-
 #profitResult.win, #totalProfit.win {color: #20ff59;}
 #profitResult.loss, #totalProfit.loss {color: #ef0050;}
 #profitResult.breakeven, #totalProfit.breakeven {color: #4946ff;}
+
+#historyOuterDiv {
+    margin-top: 20px;
+    padding-block: 20px;
+    padding-inline: 4px
+}
+#historyInnerDiv{
+    width: 90%;
+    margin-inline: auto;
+    padding-bottom: 20px;
+}
+table {
+    width: 100%;
+    margin-inline: auto;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+th {
+    background-color: rgba(0, 255, 128, 0.1);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
 
 .footer {
     margin-top: 48px;
@@ -162,59 +206,4 @@ h2 {
     text-align: center;
     letter-spacing: 1px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.dashboard-top {
-    width: 100%;
-    margin-inline: auto;
-    display: flex;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-
-#inputDiv{
-    margin-inline: auto;
-}
-
-#historyOuterDiv {
-    margin-top: 20px;
-    padding-block: 20px;
-    padding-inline: 4px
-}
-
-#historyInnerDiv{
-    width: 90%;
-    margin-inline: auto;
-    padding-bottom: 20px;
-}
-
-table {
-    width: 100%;
-    margin-inline: auto;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
-
-th, td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-th {
-    background-color: rgba(0, 255, 128, 0.1);
-    font-weight: bold;
-    text-transform: uppercase;
-    font-size: 14px;
-    letter-spacing: 1px;
-}
-
-tr:hover {
-    background-color: rgba(255, 255, 255, 0.05);
-}
-
-#outerDashboard{
-    width: 90%;
-    max-width: 2000px;
-    margin-inline: auto;
 }
