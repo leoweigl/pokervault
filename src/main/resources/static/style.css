@@ -6,6 +6,7 @@
     --win-color: var(--highlight-color);
     --loss-color: #ef0050;
     --breakeven-color: #4946ff;
+    --table-head-color: #0f2624;
 
     --primary-color-dark: #0E1116;
     --primary-color-light: #282f3f;
@@ -161,7 +162,7 @@ h2 {
 }
 
 #sessionForm .currency-input input{
-    padding-right: 24px;
+    padding-right: 28px;
 }
 
 .currency-input{
@@ -235,6 +236,7 @@ input[type="number"]{
     gap: 40px;
 }
 #outputDiv div{
+    height: 100%;
     padding-left: 4%;
 }
 
@@ -251,6 +253,8 @@ input[type="number"]{
     width: 90%;
     margin-inline: auto;
     padding-bottom: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
 }
 table {
     width: 100%;
@@ -258,13 +262,21 @@ table {
     border-collapse: collapse;
     margin-top: 10px;
 }
-th, td {
+#historyInnerDiv table th{
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--table-head-color);
+    box-shadow: 0 2px 0 0 #8e9096;
+}
+td {
     padding: 12px;
     text-align: left;
     border-bottom: 1px solid var(--table-border-color);
 }
 th {
-    background-color: var(--highlight-color-1);
+    padding: 12px;
+    text-align: left;
     font-weight: bold;
     text-transform: uppercase;
     font-size: 14px;
