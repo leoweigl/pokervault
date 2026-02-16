@@ -21,6 +21,12 @@ function createBankrollChart(data) {
                 label: 'Cumulative Profit',
                 data: profits
             }]
+        },
+        options: {
+            layout: {
+                padding: 20
+            },
+            borderColor: 'rgba(0,255,128)',
         }
     });
 }
@@ -39,6 +45,11 @@ function createSessionProfitChart(data) {
                 label: 'Session Profit',
                 data: profits
             }]
-        }
+        },
+        options: {
+            layout: {
+                padding: 20
+            }
+        },
     });
 }

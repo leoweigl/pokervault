@@ -313,6 +313,9 @@ tr:hover {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+#chart1, #chart2 {
+}
+
 @media (max-width: 768px) {
     .dashboard-top {
         flex-direction: column;
