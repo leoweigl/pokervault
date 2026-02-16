@@ -53,6 +53,23 @@ body::before {
     padding-inline: 5%;
     z-index: 1;
 }
+nav{
+    text-align: right;
+}
+a {
+    font-size: var(--spacing-md);
+    text-decoration: none;
+    color: var(--white-5);
+    /*text-shadow: 2px 2px var(--spacing-sm) var(--white-5);*/
+    transition: 0.15s ease;
+    padding: var(--spacing-md);
+    border-radius: 20px;
+}
+a:hover{
+    /*box-shadow: 0 0 var(--spacing-xs) var(--white-5);*/
+    color: white;
+}
+
 h1 {
     font-size: clamp(22px, 4vw, 38px);
     text-shadow: 8px 8px 12px black;

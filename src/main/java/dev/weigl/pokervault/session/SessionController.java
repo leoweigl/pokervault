@@ -1,9 +1,12 @@
 package dev.weigl.pokervault.session;
 
 import jakarta.validation.Valid;
+import org.springframework.cglib.core.Local;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @RestController
@@ -55,5 +58,25 @@ public class SessionController {
         double winRate = totalSessions > 0 ? (double) winCount / totalSessions : 0;
 
         return new SessionStats(totalSessions, totalProfit, winRate);
+    }
+
+    @GetMapping("/statistics")
+    public List<ChartData> getStatistics(){
+        List<Session> sessions = repository.findAll();
+
+        sessions.sort(Comparator.comparing(Session::getSessionDate));
+
+        List<ChartData> chartDataList = new ArrayList<>();
+        double runningTotal = 0;
+
+        for (Session s : sessions){
+            LocalDate date = s.getSessionDate().toLocalDate();
+            double profit = s.getProfit();
+            runningTotal += profit;
+
+            ChartData data = new ChartData(date, runningTotal, profit);
+            chartDataList.add(data);
+        }
+        return chartDataList;
     }
 }
