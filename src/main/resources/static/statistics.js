@@ -5,6 +5,7 @@ fetch('/api/sessions/statistics')
     .then(data => {
         createBankrollChart(data);
         createSessionProfitChart(data);
+        calculateDetailedStats(data);
     });
 
 function createBankrollChart(data) {
@@ -19,14 +20,24 @@ function createBankrollChart(data) {
             labels: labels,
             datasets: [{
                 label: 'Cumulative Profit',
-                data: profits
+                data: profits,
+
+                borderColor: '#00ff80',
+                backgroundColor: 'rgba(0, 255, 128, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.3,
+                pointBackgroundColor: '#00ff80',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6
             }]
         },
         options: {
             layout: {
                 padding: 20
-            },
-            borderColor: 'rgba(0,255,128)',
+            }
         }
     });
 }
@@ -43,7 +54,10 @@ function createSessionProfitChart(data) {
             labels: labels,
             datasets: [{
                 label: 'Session Profit',
-                data: profits
+                data: profits,
+                backgroundColor: profits.map(p => p >= 0 ? 'rgba(0,255,128,0.6)' : 'rgba(239,0,80,0.6)'),
+                borderColor: profits.map(p => p>= 0 ? '#00ff80' : '#ef0050'),
+                borderWidth: 2
             }]
         },
         options: {
@@ -52,4 +66,39 @@ function createSessionProfitChart(data) {
             }
         },
     });
+}
+
+function calculateDetailedStats(data){
+    const profits = data.map(d => d.sessionProfit);
+
+    const bestSession = Math.max(...profits);
+    const worstSession = Math.min(...profits);
+
+    let winningSessions=0, losingSessions=0;
+    let winningStreak=0, losingStreak=0;
+
+    for (let p of profits){
+        if (p > 0){
+            winningSessions++;
+            if (winningSessions > winningStreak){
+                winningStreak = winningSessions;
+            }
+            losingSessions = 0;
+        }else if (p < 0){
+            losingSessions++;
+            if (losingSessions > losingStreak){
+                losingStreak = losingSessions;
+            }
+            winningSessions = 0;
+        }
+    }
+
+    const sum = profits.reduce((acc, val) => acc + val, 0);
+    const averageProfit = sum / profits.length;
+
+    document.getElementById('bestSession').textContent = `${bestSession.toFixed(2)} $`;
+    document.getElementById('worstSession').textContent = `${worstSession.toFixed(2)} $`;
+    document.getElementById('winningStreak').textContent = `${winningStreak} in a row`;
+    document.getElementById('losingStreak').textContent = `${losingStreak} in a row`;
+    document.getElementById('averageProfit').textContent = `${averageProfit.toFixed(2)} $`;
 }
