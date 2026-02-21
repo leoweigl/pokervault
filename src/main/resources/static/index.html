@@ -15,40 +15,37 @@
 
     <h1>Pokervault - Know Your Roll</h1>
 
-    <div id="outerDashboard">
+    <div class="outerDashboard">
         <div class="dashboard-top">
 
-            <div class="dashboardContainer" id="inputDiv">
-                <form id="sessionForm" autocomplete="off">
-                    <h2>Input</h2>
-                    <p>
-                        <label>Date:</label>
-                        <input type="datetime-local" id="sessionDate" required>
-                    </p>
-                    <p>
-                        <label>Game Type:</label>
-                        <input type="text" id="gameType" required placeholder="">
-                    </p>
-                    <p>
-                        <label>Buy In:</label>
-                        <span class="currency-input">
-                            <input type="number" id="buyIn" required min="0" placeholder="" step="0.01">
-                        </span>
-                    </p>
-                    <p>
-                        <label>Cash Out:</label>
-                        <span class="currency-input">
-                            <input type="number" id="cashOut" required min="0" placeholder="" step="0.01">
-                        </span>
-                    </p>
-                    <button type="submit" id="btnSession">Submit</button>
-                </form>
+            <form id="sessionForm" class="dashboardContainer input-form" autocomplete="off">
+                <h2>Input</h2>
+                <p>
+                    <label>Date:</label>
+                    <input type="datetime-local" id="sessionDate" required>
+                </p>
+                <p>
+                    <label>Game Type:</label>
+                    <input type="text" id="gameType" required placeholder="">
+                </p>
+                <p>
+                    <label>Buy In:</label>
+                    <span class="currency-input">
+                        <input type="number" id="buyIn" required min="0" placeholder="" step="0.01">
+                    </span>
+                </p>
+                <p>
+                    <label>Cash Out:</label>
+                    <span class="currency-input">
+                        <input type="number" id="cashOut" required min="0" placeholder="" step="0.01">
+                    </span>
+                </p>
+                <button type="submit" id="btnSession">Submit</button>
+            </form>
 
-            </div>
+            <div class="outputDiv">
 
-            <div id="outputDiv">
-
-                <div class="dashboardContainer" id="resultDiv">
+                <div class="dashboardContainer">
                     <h2>Result</h2>
                     <span id="resultError"></span>
                     <p class="resultLabel">Date: <span id="sessionDateResult"></span></p>
@@ -58,7 +55,7 @@
                     <p class="resultLabel">Profit: <span id="profitResult"></span></p>
                 </div>
 
-                <div class="dashboardContainer" id="statsDiv">
+                <div class="dashboardContainer">
                     <h2>Stats</h2>
                     <span id="statsError"></span>
                     <p>Total Sessions: <span class="statsLabel" id="totalSessions"></span></p>
@@ -70,10 +67,8 @@
 
         </div>
 
-        <br>
-
-        <div class="dashboardContainer" id="historyOuterDiv">
-            <div id="historyInnerDiv">
+        <div class="dashboardContainer dashboard-top">
+            <div class="history-wrapper">
                 <h2>Session History</h2>
                 <span id="historyError"></span>
                 <table>

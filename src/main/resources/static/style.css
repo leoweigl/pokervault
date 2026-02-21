@@ -104,7 +104,7 @@ h2 {
     text-align: left;
     box-shadow: 8px 12px 12px var(--black-shadow);
 }
-#outerDashboard{
+.outerDashboard{
     width: 90%;
     max-width: 2000px;
     margin-inline: auto;
@@ -112,34 +112,30 @@ h2 {
 .dashboard-top {
     width: 100%;
     margin-inline: auto;
+    margin-bottom: 2em;
     display: flex;
     flex-wrap: wrap;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
 }
-
-#inputDiv{
+.dashboard-bottom {
+    margin-top: 20px;
+    padding-block: 20px;
+    padding-inline: 4px
+}
+.input-form{
+    padding-inline: clamp(4px, 4vw, 8em);
     flex: 1;
     min-width: 300px;
-    margin-inline: auto;
-    align-content: center;
-    border: 2px solid var(--white-5);
-    border-radius: 28px;
-}
-
-#sessionForm{
-    width: 75%;
-    margin-inline: auto;
     align-content: center;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    font-size: 18px;
+    gap: var(--spacing-sm);
 }
-#sessionForm p {
+.input-form p {
     font-size: clamp(16px, 2vw, 20px);
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     font-weight: bold;
     background-image: var(--gradient-inputs);
     display: grid;
@@ -147,22 +143,21 @@ h2 {
     align-items: center;
     gap: var(--spacing-md);
     text-align: left;
-    padding-left: 16px;
+    padding-inline: 16px;
     padding-block: 10px;
     margin-block: 8px;
     border-radius: 20px;
     border-block: 2px solid rgb(0, 0, 0);
     border-inline: 12px solid rgb(0, 0, 0);
-    /*outline: 2px solid rgba(171, 171, 171, 0.1);*/
     box-shadow: 10px 14px 12px var(--black-shadow);
     transition: 0.2s ease;
     outline: 2px solid rgba(255, 255, 255, 0);
 }
-#sessionForm p:hover{
+.input-form p:hover{
     outline: 2px solid var(--white-5);
 }
 
-#sessionForm input {
+.input-form input {
     font-family: inherit;
     text-transform: uppercase;
     color: white;
@@ -177,19 +172,19 @@ h2 {
     padding-inline: 3%;
     transition: 0.05s ease;
 }
-#sessionForm input:hover {
+.input-form input:hover {
     border-color: var(--highlight-color);
     cursor: pointer;
     box-shadow: 0 0 8px rgba(0, 255, 128, 0.5);
 }
-#sessionForm input:focus {
+.input-form input:focus {
     border-color: var(--highlight-color);
     outline: none;
     cursor: text;
 
 }
 
-#sessionForm .currency-input input{
+.input-form .currency-input input{//
     padding-right: 28px;
 }
 
@@ -223,7 +218,7 @@ input[type="number"]{
     -moz-appearance: textfield;
 }
 
-#btnSession{
+.input-form button{
     font-family: 'Noto Sans Mono', Consolas, monospace;
     align-self: center;
     cursor: pointer;
@@ -245,10 +240,10 @@ input[type="number"]{
     outline: 2px solid rgba(255, 255, 255, 0);
     background-image: linear-gradient(to bottom right, rgb(255, 255, 255), rgba(0, 0, 0, 0.65));
 }
-#btnSession:active{
+.input-form button:active{
     transform: scale(0.9);
 }
-#btnSession:hover{
+.input-form button:hover{
     background-image: none;
     background-color: rgba(0, 0, 0, 0);
     color: var(--highlight-color);
@@ -256,28 +251,27 @@ input[type="number"]{
     outline: 2px solid rgba(255, 255, 255, 0.3);
 }
 
-#outputDiv{
+.outputDiv{
     flex: 1;
     min-width: 300px;
     display: flex;
     flex-direction: column;
     gap: 40px;
 }
-#outputDiv div{
+.outputDiv div{
     height: 100%;
     padding-left: 4%;
 }
-
-#profitResult.win, #totalProfit.win {color: var(--win-color);}
-#profitResult.loss, #totalProfit.loss {color: var(--loss-color);}
-#profitResult.breakeven, #totalProfit.breakeven {color: var(--breakeven-color);}
-
-#historyOuterDiv {
-    margin-top: 20px;
-    padding-block: 20px;
-    padding-inline: 4px
+.win{
+    color: var(--win-color);
 }
-#historyInnerDiv{
+.loss{
+    color: var(--loss-color);
+}
+.breakeven{
+    color: var(--breakeven-color);
+}
+.history-wrapper{
     width: 90%;
     margin-inline: auto;
     padding-bottom: 20px;
@@ -290,7 +284,7 @@ table {
     border-collapse: collapse;
     margin-top: 10px;
 }
-#historyInnerDiv table th{
+.history-wrapper table th{
     position: sticky;
     top: 0;
     z-index: 1;
@@ -351,15 +345,6 @@ tr:hover {
 .stats-container{
     margin-top: 40px;
 }
-.win-value{
-    color: var(--highlight-color);
-}
-.loss-value{
-    color: var(--loss-color);
-}
-#averageProfit{
-    color: var(--breakeven-color);
-}
 .stats-h2{
     border-bottom: 2px solid rgba(255, 255, 255, 0.5);
 }
@@ -368,19 +353,19 @@ tr:hover {
 }
 
 @media (max-width: 768px) {
-    .dashboard-top {
+    .dashboard-top .dashboard-bottom{
         flex-direction: column;
         gap: 20px;
     }
-    #inputDiv, #outputDiv{
+    .input-form, .outputDiv{
         width: 100%;
     }
-    #sessionForm p{
+    .input-form p{
         grid-template-columns: 1fr;
-        padding-left: 12px;
-        padding-right: 12px;
+        /*padding-left: 12px;*/
+        /*padding-right: 12px;*/
     }
-    #historyInnerDiv {
+    .history-wrapper {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         width: 100%;
@@ -388,7 +373,7 @@ tr:hover {
     table {
         min-width: 600px;
     }
-    #btnSession {
+    .input-form button {
         width: 80%;
     }
     body::before {
@@ -397,10 +382,7 @@ tr:hover {
     .page {
         padding-inline: 3%;
     }
-    #outerDashboard {
+    .outerDashboard {
         width: 100%;
-    }
-    #sessionForm {
-        width: 95%;
     }
 }
