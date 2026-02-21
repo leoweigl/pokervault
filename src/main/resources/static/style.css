@@ -32,14 +32,12 @@ body {
     background: var(--gradient-background);
     color: white;
     font-family: 'Noto Sans Mono', Consolas, monospace;
-    justify-content: center;
-    align-items: flex-start;
     min-height: 100vh;
 }
 body::before {
     content: "";
     position: fixed;
-    inset: 12px;
+    inset: clamp(4px, 1vw, 12px);
     border: 2px solid rgba(255,255,255,0.08);
     box-shadow:
             inset 0 0 40px rgba(0,0,0,0.8),
@@ -49,8 +47,8 @@ body::before {
 }
 .page{
     position: relative;
-    padding-block: 3%;
-    padding-inline: 5%;
+    padding-block: clamp(12px, 2vw, 24px);
+    padding-inline: clamp(20px, 8vw, 300px);
     z-index: 1;
 }
 nav{
@@ -74,7 +72,7 @@ nav{
 }
 .navButton:hover{
     color: var(--highlight-color);
-    transform: translateY(-2px);
+    transform: translateY(0) scale(1.02);
     border: 2px solid rgba(255, 255, 255, 0.15);
 }
 .navButton:active{
@@ -92,6 +90,21 @@ h2 {
     text-shadow: 6px 4px 8px #000000;
 }
 
+.outerDashboard{
+    width: clamp(90%, 95vw, 100%);
+    max-width: 2000px;
+    margin-inline: auto;
+}
+
+.dashboard-top {
+    width: 100%;
+    margin-inline: auto;
+    margin-bottom: 2em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(20px, 4vw, 40px);
+}
+
 .dashboardContainer{
     position: relative;
     z-index: 10;
@@ -104,25 +117,7 @@ h2 {
     text-align: left;
     box-shadow: 8px 12px 12px var(--black-shadow);
 }
-.outerDashboard{
-    width: 90%;
-    max-width: 2000px;
-    margin-inline: auto;
-}
-.dashboard-top {
-    width: 100%;
-    margin-inline: auto;
-    margin-bottom: 2em;
-    display: flex;
-    flex-wrap: wrap;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-}
-.dashboard-bottom {
-    margin-top: 20px;
-    padding-block: 20px;
-    padding-inline: 4px
-}
+
 .input-form{
     padding-inline: clamp(4px, 4vw, 8em);
     flex: 1;
@@ -184,7 +179,7 @@ h2 {
 
 }
 
-.input-form .currency-input input{//
+.input-form .currency-input input{
     padding-right: 28px;
 }
 
@@ -353,7 +348,7 @@ tr:hover {
 }
 
 @media (max-width: 768px) {
-    .dashboard-top .dashboard-bottom{
+    .dashboard-top{
         flex-direction: column;
         gap: 20px;
     }
@@ -362,8 +357,6 @@ tr:hover {
     }
     .input-form p{
         grid-template-columns: 1fr;
-        /*padding-left: 12px;*/
-        /*padding-right: 12px;*/
     }
     .history-wrapper {
         overflow-x: auto;
@@ -373,16 +366,10 @@ tr:hover {
     table {
         min-width: 600px;
     }
-    .input-form button {
-        width: 80%;
-    }
-    body::before {
-        inset: 4px;
-    }
-    .page {
-        padding-inline: 3%;
-    }
     .outerDashboard {
         width: 100%;
+    }
+    .page{
+        padding-inline: 4vw;
     }
 }
