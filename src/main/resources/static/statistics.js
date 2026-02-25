@@ -1,20 +1,47 @@
 'use strict';
 
+let allData = [];
+let bankrollChart = null;
+let sessionProfitChart = null;
+
 fetch('/api/sessions/statistics')
     .then(response => response.json())
     .then(data => {
-        createBankrollChart(data);
-        createSessionProfitChart(data);
-        calculateDetailedStats(data);
+        allData = data;
+        updateView(allData);
     });
 
+document.getElementById('time-filter').addEventListener('change', (event) => {
+    const days = event.target.value;
+    const filteredData = filterByDays(allData, days);
+    updateView(filteredData);
+});
+
+function filterByDays(data, days){
+    if (days === 'all'){
+        return data;
+    }
+
+    const filterDate = new Date();
+    filterDate.setDate(filterDate.getDate() - parseInt(days));
+
+    return data.filter(session => {
+        const sessionDate = new Date(session.date);
+        return sessionDate >= filterDate;
+    })
+}
+
 function createBankrollChart(data) {
+    if (bankrollChart) {
+        bankrollChart.destroy();
+    }
+
     const ctx = document.getElementById('bankrollChart').getContext('2d');
 
     const labels = data.map(d => d.date);
     const profits = data.map(d => d.cumulativeProfit);
 
-    new Chart(ctx, {
+    bankrollChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: labels,
@@ -43,12 +70,16 @@ function createBankrollChart(data) {
 }
 
 function createSessionProfitChart(data) {
+    if (sessionProfitChart) {
+        sessionProfitChart.destroy();
+    }
+
     const ctx = document.getElementById('sessionProfitChart').getContext('2d');
 
     const labels = data.map(d => d.date);
     const profits = data.map(d => d.sessionProfit);
 
-    new Chart(ctx, {
+    sessionProfitChart = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: labels,
@@ -101,4 +132,10 @@ function calculateDetailedStats(data){
     document.getElementById('winningStreak').textContent = `${winningStreak} in a row`;
     document.getElementById('losingStreak').textContent = `${losingStreak} in a row`;
     document.getElementById('averageProfit').textContent = `${averageProfit.toFixed(2)} $`;
+}
+
+function updateView(data){
+    createBankrollChart(data);
+    createSessionProfitChart(data);
+    calculateDetailedStats(data);
 }
