@@ -14,23 +14,28 @@
         <a href="index.html" class="navButton">Back to Dashboard</a>
     </nav>
 
-    <div class="header-with-filter">
-        <h1>Statistics</h1>
-        <div class="filter-container">
-            <label for="time-filter">Time Period:</label>
-            <select id="time-filter">
-                <option value="all">All Time</option>
-                <option value="7">Last 7 days</option>
-                <option value="30">Last 30 days</option>
-                <option value="180">Last 180 days</option>
-            </select>
-        </div>
-    </div>
+    <h1>Statistics</h1>
 
     <div class="outerDashboard">
 
         <div class="chart">
-            <h2 class="stats-h2">Bankroll Development</h2>
+
+            <div class="header-with-filter">
+
+                <div class="header-with-label">
+                    <h2 class="stats-h2">Bankroll Development</h2>
+                    <label>Time Period:</label>
+                </div>
+
+                <select id="time-filter">
+                    <option value="all">All Time</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="180">Last 180 days</option>
+                </select>
+
+            </div>
+
             <canvas id="bankrollChart"></canvas>
         </div>
 

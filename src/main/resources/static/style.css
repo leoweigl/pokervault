@@ -56,24 +56,25 @@ nav{
 }
 .navButton{
     display: inline-block;
-    font-size: clamp(12px, 3vw, 20px);
+    font-size: clamp(12px, 2.5vw, 20px);
     text-decoration: none;
     color: rgba(255, 255, 255);
-    text-shadow: 8px 8px 4px var(--black-shadow);
+    /*text-shadow: 8px 8px 4px var(--black-shadow);*/
     transition: all 0.15s ease;
-    padding: 12px 24px;
+    padding: 8px 16px;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 500;
     transform-origin: center;
     will-change: transform;
-    border: 2px solid transparent;
-    border-radius: 32px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    box-shadow: 2px 4px 8px var(--black-shadow);
 }
 .navButton:hover{
     color: var(--highlight-color);
     transform: translateY(0) scale(1.02);
-    border: 2px solid rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
 }
 .navButton:active{
     color: var(--highlight-color);
@@ -86,7 +87,7 @@ h1 {
     text-align: left;
 }
 h2 {
-    font-size: clamp(24px, 3vw, 32px);
+    font-size: clamp(18px, 2.5vw, 24px);
     text-shadow: 6px 4px 8px #000000;
 }
 
@@ -341,7 +342,8 @@ tr:hover {
     margin-top: 40px;
 }
 .stats-h2{
-    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    /*border-bottom: 2px solid rgba(255, 255, 255, 0.5);*/
+    margin: 0;
 }
 .chart{
     margin-bottom: 40px;
@@ -349,35 +351,48 @@ tr:hover {
 
 .header-with-filter{
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    gap: 20px;
-    flex-wrap: wrap;
+    align-items: end;
+    gap: clamp(8px, 2vw, 16px);
 }
-
-.filter-container{
-    font-size: clamp(16px, 2vw, 20px);
+.header-with-label{
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    flex: 1;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    gap: 16px;
+}
+.header-with-label label{
+    font-size: clamp(12px, 2vw, 16px);
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 1px;
-    /*background-image: var(--gradient-inputs);*/
-    padding-inline: 16px;
-    padding-block: 10px;
-    border-radius: 20px;
-    border-block: 2px solid rgb(0, 0, 0);
-    border-inline: 12px solid rgb(0, 0, 0);
-    box-shadow: 10px 14px 12px var(--black-shadow);
-    outline: 2px solid rgba(255, 255, 255, 0);
+    margin: 0;
 }
-
-.filter-container select{
-    font-size: inherit;
-    background-color: transparent;
-    color: white;
+.header-with-filter select{
+    font-size: clamp(12px, 2vw, 16px);
+    text-transform: lowercase;
+    background-color: var(--primary-color-dark);
+    color: rgba(255, 255, 255, 1);
     border-radius: 8px;
     border: 2px solid var(--white-5);
     padding: 8px 8px;
+    cursor: pointer;
+    transition: 0.15s ease;
+    box-shadow: 2px 4px 8px var(--black-shadow);
+    margin-bottom: 8px;
 }
+.header-with-filter select:hover{
+    border-color: var(--highlight-color);
+}
+.header-with-filter select:focus{
+    border-color: var(--highlight-color);
+    /*box-shadow: 0 0 8px rgba(0, 255, 128, 0.3);*/
+}
+
 
 @media (max-width: 768px) {
     .dashboard-top{
