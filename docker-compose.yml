@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_DB: pokervault_db
+      POSTGRES_USER: pokervault
+      POSTGRES_PASSWORD: jCx7b88Vd9zCqS
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/pokervault_db
+      SPRING_DATASOURCE_USERNAME: pokervault
+      SPRING_DATASOURCE_PASSWORD: jCx7b88Vd9zCqS
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+volumes:
+  pgdata:
