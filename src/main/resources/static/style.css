@@ -56,15 +56,15 @@ nav{
 }
 .navButton{
     display: inline-block;
-    font-size: clamp(12px, 2.5vw, 20px);
+    font-size: clamp(12px, 3vw, 20px);
     text-decoration: none;
     color: rgba(255, 255, 255);
     /*text-shadow: 8px 8px 4px var(--black-shadow);*/
     transition: all 0.15s ease;
     padding: 8px 16px;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 500;
+    /*letter-spacing: 1px;*/
+    /*font-weight: 500;*/
     transform-origin: center;
     will-change: transform;
     border: 2px solid rgba(255, 255, 255, 0.15);
@@ -314,25 +314,20 @@ tr:hover {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .stat-item{
-    padding: 16px 32px;
-    margin-block: 12px;
-
-    font-size: clamp(16px, 2vw, 24px);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    font-weight: bold;
+    padding: clamp(8px, 3vw, 16px) clamp(8px, 3vw, 20px);
+    margin-block: clamp(16px, 4vw, 24px);
+    font-size: clamp(16px, 3vw, 20px);
 
     background-image: var(--gradient-dashboard);
 
-    border-radius: 20px;
+    border-radius: clamp(12px, 3vw, 20px);
     border-block: 2px solid rgb(0, 0, 0);
-    border-inline: 12px solid rgb(0, 0, 0);
+    border-inline: clamp(8px, 2vw, 12px) solid rgb(0, 0, 0);
 
-    box-shadow: 10px 14px 12px var(--black-shadow);
+    box-shadow: 2px 4px 8px var(--black-shadow);
 
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 16px;
 }
 .stat-value{
     display: flex;
