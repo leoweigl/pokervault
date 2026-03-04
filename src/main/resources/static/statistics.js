@@ -11,11 +11,15 @@ fetch('/api/sessions/statistics')
         updateView(allData);
     });
 
-document.getElementById('time-filter').addEventListener('change', (event) => {
+document.getElementById('bankroll-time-filter').addEventListener('change', event => updateFiltered(event, createBankrollChart));
+document.getElementById('session-time-filter').addEventListener('change', event => updateFiltered(event, createSessionProfitChart));
+document.getElementById('statistics-time-filter').addEventListener('change', event => updateFiltered(event, calculateDetailedStats));
+
+function updateFiltered(event, chartFunction){
     const days = event.target.value;
     const filteredData = filterByDays(allData, days);
-    updateView(filteredData);
-});
+    chartFunction(filteredData);
+}
 
 function filterByDays(data, days){
     if (days === 'all'){

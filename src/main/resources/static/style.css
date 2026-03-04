@@ -390,9 +390,7 @@ tr:hover {
 }
 .header-with-filter select:focus{
     border-color: var(--highlight-color);
-    /*box-shadow: 0 0 8px rgba(0, 255, 128, 0.3);*/
 }
-
 
 @media (max-width: 768px) {
     .dashboard-top{

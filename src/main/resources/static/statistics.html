@@ -19,33 +19,50 @@
     <div class="outerDashboard">
 
         <div class="chart">
-
             <div class="header-with-filter">
-
                 <div class="header-with-label">
                     <h2 class="stats-h2">Bankroll Development</h2>
                     <label>Time Period:</label>
                 </div>
-
-                <select id="time-filter">
+                <select id="bankroll-time-filter">
                     <option value="all">All Time</option>
                     <option value="7">Last 7 days</option>
                     <option value="30">Last 30 days</option>
                     <option value="180">Last 180 days</option>
                 </select>
-
             </div>
-
             <canvas id="bankrollChart"></canvas>
         </div>
 
         <div class="chart">
-            <h2 class="stats-h2">Session Win/Loss</h2>
+            <div class="header-with-filter">
+                <div class="header-with-label">
+                    <h2 class="stats-h2">Session Win/Loss</h2>
+                    <label>Time Period:</label>
+                </div>
+                <select id="session-time-filter">
+                    <option value="all">All Time</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="180">Last 180 days</option>
+                </select>
+            </div>
             <canvas id="sessionProfitChart"></canvas>
         </div>
 
         <div class="stats-container">
-            <h2 class="stats-h2">Detailed Statistics</h2>
+            <div class="header-with-filter">
+                <div class="header-with-label">
+                    <h2 class="stats-h2">Detailed Statistics</h2>
+                    <label>Time Period:</label>
+                </div>
+                <select id="statistics-time-filter">
+                    <option value="all">All Time</option>
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="180">Last 180 days</option>
+                </select>
+            </div>
             <div class="stat-item">
                 <span class="stat-label">Best Session:</span>
                 <span id="bestSession" class="stat-value win">...</span>
