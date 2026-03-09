@@ -1,3 +1,7 @@
+let historyResult;
+let currentSortColumn = null;
+let sortAscending = true;
+
 async function loadStats() {
     try {
         const statsResponse = await fetch('/api/sessions/stats');
@@ -19,27 +23,30 @@ async function loadStats() {
 async function loadHistory(){
     try {
         const historyResponse = await fetch('api/sessions');
-        const historyResult = await historyResponse.json();
+        historyResult = await historyResponse.json();
+        renderHistory(historyResult);
+    } catch (err) {
+        document.getElementById('historyError').textContent = 'Error: ' + err;
+    }
+}
 
-        const table = document.getElementById('historyTableBody');
-        table.innerHTML = "";
+function renderHistory(data){
+    const table = document.getElementById('historyTableBody');
+    table.innerHTML = "";
 
-        for (let r of historyResult){
-            let sessionDateText = new Date(r.sessionDate).toLocaleString("de-DE", {
-                dateStyle: 'short',
-                timeStyle: 'short'
-            });
-            table.innerHTML +=
-                `<tr>
+    for (let r of data){
+        let sessionDateText = new Date(r.sessionDate).toLocaleString("de-DE", {
+            dateStyle: 'short',
+            timeStyle: 'short'
+        });
+        table.innerHTML +=
+            `<tr>
                     <td>${sessionDateText}</td>
                     <td>${r.gameType}</td>
                     <td>${round(r.buyIn)} $</td>
                     <td>${round(r.cashOut)} $</td>
                     <td>${round(r.profit)} $</td>
                 </tr>`
-        }
-    } catch (err) {
-        document.getElementById('historyError').textContent = 'Error: ' + err;
     }
 }
 
@@ -58,6 +65,57 @@ function colorProfit(profit, labelId){
         labelId.classList.add("loss");
     }else{
         labelId.classList.add("breakeven");
+    }
+}
+
+function sortHistory(sortValue){
+    if(sortValue === currentSortColumn){
+        sortAscending = !sortAscending;
+    }else{
+        sortAscending = true;
+        currentSortColumn = sortValue;
+    }
+    let direction = sortAscending ? 1 : -1;
+
+    switch (sortValue){
+        case "date":
+            historyResult.sort((a, b) => (new Date(a.sessionDate) - new Date(b.sessionDate)) * direction);
+            break;
+        case "gameType":
+            historyResult.sort((a, b) => a.gameType.localeCompare(b.gameType) * direction);
+            break;
+        case "buyIn":
+            historyResult.sort((a, b) => (a.buyIn - b.buyIn) * direction);
+            break;
+        case "cashOut":
+            historyResult.sort((a, b) => (a.cashOut - b.cashOut) * direction);
+            break;
+        case "profit":
+            historyResult.sort((a, b) => (a.profit - b.profit) * direction);
+            break;
+        default:
+            break;
+    }
+    renderHistory(historyResult);
+    updateSortIndicators(currentSortColumn);
+}
+
+function updateSortIndicators(sortValue){
+    const columns = {
+        "date": {id: "dateHead", label: "Date"},
+        "gameType": {id: "gameTypeHead", label: "Game Type"},
+        "buyIn": {id: "buyInHead", label: "Buy In"},
+        "cashOut": {id: "cashOutHead", label: "Cash Out"},
+        "profit": {id: "profitHead", label: "Profit"}
+    };
+
+    for (let key in columns){
+        const t = columns[key];
+        if (sortValue === key){
+           document.getElementById(t.id).textContent = sortAscending ? t.label + " ▲" : t.label + " ▼";
+        }else{
+            document.getElementById(t.id).textContent = t.label;
+        }
     }
 }
 
@@ -100,6 +158,12 @@ document.getElementById('sessionForm').addEventListener('submit', async function
         document.getElementById('resultError').textContent = 'Error: ' + err;
     }
 });
+
+document.getElementById('dateHead').addEventListener('click', ()=>sortHistory("date"));
+document.getElementById('gameTypeHead').addEventListener('click', ()=>sortHistory("gameType"));
+document.getElementById('buyInHead').addEventListener('click', ()=>sortHistory("buyIn"));
+document.getElementById('cashOutHead').addEventListener('click', ()=>sortHistory("cashOut"));
+document.getElementById('profitHead').addEventListener('click', ()=>sortHistory("profit"));
 
 loadStats();
 loadHistory();

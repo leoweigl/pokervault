@@ -2,6 +2,7 @@ package dev.weigl.pokervault.session;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 import java.time.LocalDateTime;
 
@@ -12,7 +13,7 @@ public class SessionCreateRequest {
     private String gameType;
     @Positive
     private double buyIn;
-    @Positive
+    @PositiveOrZero
     private double cashOut;
 
     public void setSessionDate(LocalDateTime sessionDate){ this.sessionDate = sessionDate; }

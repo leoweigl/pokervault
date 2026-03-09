@@ -9,7 +9,8 @@
     --table-head-color: #0f2624;
 
     --primary-color-dark: #0E1116;
-    --primary-color-light: #282f3f;
+    /*--primary-color-light: #282f3f;*/
+    --primary-color-light: #1f2532;
     --primary-color-dark-50: rgba(14, 17, 22, 0.5);
     --primary-color-light-40: rgba(40, 47, 63, 0.4);
 
@@ -24,6 +25,10 @@
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 40px;
+
+    --clamp-text-md: clamp(1rem, 2vw, 1.25rem);
+
+    --shadow-black-light: 2px 4px 8px var(--black-shadow);
 }
 *, *::before, *::after{
     box-sizing: border-box;
@@ -33,6 +38,7 @@ body {
     color: white;
     font-family: 'Noto Sans Mono', Consolas, monospace;
     min-height: 100vh;
+    font-size: 16px;
 }
 body::before {
     content: "";
@@ -56,38 +62,39 @@ nav{
 }
 .navButton{
     display: inline-block;
-    font-size: clamp(12px, 3vw, 20px);
+    background-color: rgba(0, 0, 0, 0.25);
+    font-size: clamp(0.8rem, 1.75vw, 1.2rem);
     text-decoration: none;
     color: rgba(255, 255, 255);
-    /*text-shadow: 8px 8px 4px var(--black-shadow);*/
-    transition: all 0.15s ease;
-    padding: 8px 16px;
-    text-transform: uppercase;
-    /*letter-spacing: 1px;*/
-    /*font-weight: 500;*/
+    transition: all 0.2s ease;
+    padding: .25rem clamp(1rem, 2vw, 2rem);
+    text-transform: lowercase;
     transform-origin: center;
     will-change: transform;
-    border: 2px solid rgba(255, 255, 255, 0.15);
-    border-radius: 16px;
-    box-shadow: 2px 4px 8px var(--black-shadow);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: clamp(0.75rem, .75vw, 1rem);
+    box-shadow: var(--shadow-black-light);
 }
 .navButton:hover{
     color: var(--highlight-color);
-    transform: translateY(0) scale(1.02);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.5);
 }
 .navButton:active{
     color: var(--highlight-color);
     transform: translateY(0) scale(0.97);
 }
 h1 {
-    font-size: clamp(32px, 4vw, 40px);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
     text-shadow: 8px 8px 12px black;
     text-decoration: underline var(--highlight-color);
     text-align: left;
 }
 h2 {
-    font-size: clamp(18px, 2.5vw, 24px);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
     text-shadow: 6px 4px 8px #000000;
 }
 
@@ -129,7 +136,7 @@ h2 {
     gap: var(--spacing-sm);
 }
 .input-form p {
-    font-size: clamp(16px, 2vw, 20px);
+    font-size: clamp(1rem, 2vw, 1.25rem);
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: bold;
@@ -299,8 +306,14 @@ th {
     text-transform: uppercase;
     font-size: 14px;
     letter-spacing: 1px;
+    transition: 0.15s ease;
 }
-tr:hover {
+.history-wrapper table th:hover{
+    color: var(--highlight-color);
+    cursor: pointer;
+    background-color: var(--highlight-color-5);
+}
+tr:hover{
     background-color: rgba(255, 255, 255, 0.05);
 }
 
@@ -315,8 +328,8 @@ tr:hover {
 }
 .stat-item{
     padding: clamp(8px, 3vw, 16px) clamp(8px, 3vw, 20px);
-    margin-block: clamp(16px, 4vw, 24px);
-    font-size: clamp(16px, 3vw, 20px);
+    margin-block: clamp(0.5rem, 1.5vw, 1.5rem);
+    font-size: clamp(0.8rem, 1.75vw, 1.3rem);
 
     background-image: var(--gradient-dashboard);
 
@@ -324,7 +337,7 @@ tr:hover {
     border-block: 2px solid rgb(0, 0, 0);
     border-inline: clamp(8px, 2vw, 12px) solid rgb(0, 0, 0);
 
-    box-shadow: 2px 4px 8px var(--black-shadow);
+    box-shadow: var(--shadow-black-light);
 
     display: grid;
     grid-template-columns: 1fr auto;
