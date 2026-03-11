@@ -168,8 +168,13 @@ document.getElementById('profitHead').addEventListener('click', ()=>sortHistory(
 loadStats();
 loadHistory();
 
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
     const now = new Date();
-    const dateTimeLocal = now.toISOString().slice(0, 16);
-    document.getElementById('sessionDate').value = dateTimeLocal;
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+
+    document.getElementById('sessionDate').value = `${year}-${month}-${day}T${hours}:${minutes}`;
 });
