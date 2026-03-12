@@ -2,6 +2,14 @@ let historyResult;
 let currentSortColumn = null;
 let sortAscending = true;
 
+const columns = {
+    "dateHead": "Date",
+    "gameTypeHead": "Game Type",
+    "buyInHead": "Buy In",
+    "cashOutHead": "Cash Out",
+    "profitHead": "Profit"
+};
+
 async function loadStats() {
     try {
         const statsResponse = await fetch('/api/sessions/stats');
@@ -78,19 +86,19 @@ function sortHistory(sortValue){
     let direction = sortAscending ? 1 : -1;
 
     switch (sortValue){
-        case "date":
+        case "dateHead":
             historyResult.sort((a, b) => (new Date(a.sessionDate) - new Date(b.sessionDate)) * direction);
             break;
-        case "gameType":
+        case "gameTypeHead":
             historyResult.sort((a, b) => a.gameType.localeCompare(b.gameType) * direction);
             break;
-        case "buyIn":
+        case "buyInHead":
             historyResult.sort((a, b) => (a.buyIn - b.buyIn) * direction);
             break;
-        case "cashOut":
+        case "cashOutHead":
             historyResult.sort((a, b) => (a.cashOut - b.cashOut) * direction);
             break;
-        case "profit":
+        case "profitHead":
             historyResult.sort((a, b) => (a.profit - b.profit) * direction);
             break;
         default:
@@ -101,20 +109,12 @@ function sortHistory(sortValue){
 }
 
 function updateSortIndicators(sortValue){
-    const columns = {
-        "date": {id: "dateHead", label: "Date"},
-        "gameType": {id: "gameTypeHead", label: "Game Type"},
-        "buyIn": {id: "buyInHead", label: "Buy In"},
-        "cashOut": {id: "cashOutHead", label: "Cash Out"},
-        "profit": {id: "profitHead", label: "Profit"}
-    };
-
-    for (let key in columns){
-        const t = columns[key];
-        if (sortValue === key){
-           document.getElementById(t.id).textContent = sortAscending ? t.label + " ▲" : t.label + " ▼";
+    for (let id in columns){
+        const arrow = sortAscending ? " ▲" : " ▼";
+        if (sortValue === id){
+           document.getElementById(id).innerHTML = columns[id] + ` <span style="visibility:visible">${arrow}</span>`;
         }else{
-            document.getElementById(t.id).textContent = t.label;
+            document.getElementById(id).innerHTML = columns[id] + ` <span style="visibility:hidden">▲</span>`;
         }
     }
 }
@@ -163,16 +163,15 @@ document.getElementById('sessionForm').addEventListener('submit', async function
     }
 });
 
-document.getElementById('dateHead').addEventListener('click', ()=>sortHistory("date"));
-document.getElementById('gameTypeHead').addEventListener('click', ()=>sortHistory("gameType"));
-document.getElementById('buyInHead').addEventListener('click', ()=>sortHistory("buyIn"));
-document.getElementById('cashOutHead').addEventListener('click', ()=>sortHistory("cashOut"));
-document.getElementById('profitHead').addEventListener('click', ()=>sortHistory("profit"));
+Object.keys(columns).forEach(id => {
+    document.getElementById(id).addEventListener('click', () => sortHistory(id));
+});
 
 document.addEventListener('DOMContentLoaded', () => {
     setCurrentDate()
     loadStats();
     loadHistory();
+    updateSortIndicators(null);
 });
 
 function setCurrentDate(){

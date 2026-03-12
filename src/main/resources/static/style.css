@@ -161,6 +161,7 @@ h2 {
 }
 
 .input-form input{
+    min-width: 0;
     font-family: inherit;
     text-transform: uppercase;
     color: white;
@@ -308,16 +309,15 @@ td {
 th {
     padding: 12px;
     text-align: left;
-    font-weight: bold;
+    font-weight: 500;
     text-transform: uppercase;
-    font-size: 14px;
+    font-size: .9rem;
     letter-spacing: 1px;
-    transition: 0.15s ease;
 }
 .history-wrapper table th:hover{
     color: var(--highlight-color);
     cursor: pointer;
-    background-color: var(--highlight-color-5);
+    background-color: #213232;
 }
 tr:hover{
     background-color: rgba(255, 255, 255, 0.05);
@@ -335,18 +335,25 @@ tr:hover{
 .stat-item{
     padding: clamp(8px, 3vw, 16px) clamp(8px, 3vw, 20px);
     margin-block: clamp(0.5rem, 1.5vw, 1.5rem);
-    font-size: clamp(0.8rem, 1.75vw, 1.3rem);
+    font-size: clamp(0.75rem, 2vw, 1.3rem);
 
     background-image: var(--gradient-dashboard);
 
     border-radius: clamp(12px, 3vw, 20px);
     border-block: 2px solid rgb(0, 0, 0);
-    border-inline: clamp(8px, 2vw, 12px) solid rgb(0, 0, 0);
+    border-inline: clamp(8px, 1.5vw, 12px) solid rgb(0, 0, 0);
+    outline: 1px solid rgba(255,255,255,0);
 
     box-shadow: var(--shadow-black-light);
 
     display: grid;
     grid-template-columns: 1fr auto;
+
+    transition: 0.15s ease;
+}
+.stat-item:hover{
+    margin-left: .65rem;
+    margin-right: -.65rem;
 }
 .stat-value{
     display: flex;

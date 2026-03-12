@@ -66,6 +66,8 @@ function createBankrollChart(data) {
             }]
         },
         options: {
+            responsive: true,
+            maintainAspectRatio: true,
             layout: {
                 padding: 20
             }
@@ -96,6 +98,8 @@ function createSessionProfitChart(data) {
             }]
         },
         options: {
+            responsive: true,
+            maintainAspectRatio: true,
             layout: {
                 padding: 20
             }
