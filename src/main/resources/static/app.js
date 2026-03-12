@@ -10,7 +10,7 @@ async function loadStats() {
         document.getElementById('totalSessions').textContent = statsResult.totalSessions;
 
         const totalProfitLabel = document.getElementById('totalProfit');
-        document.getElementById('totalProfit').textContent = `${round(statsResult.totalProfit)} $`;
+        totalProfitLabel.textContent = `${round(statsResult.totalProfit)} $`;
         colorProfit(statsResult.totalProfit, totalProfitLabel);
 
         const displayWinRate = statsResult.winRate * 100;
@@ -124,7 +124,7 @@ document.getElementById('sessionForm').addEventListener('submit', async function
 
     const data = {
         sessionDate: document.getElementById('sessionDate').value,
-        gameType: document.getElementById('gameType').value,
+        gameType: document.getElementById('gameType').value.toUpperCase(),
         buyIn: parseFloat(document.getElementById('buyIn').value),
         cashOut: parseFloat(document.getElementById('cashOut').value)
     };
@@ -135,7 +135,9 @@ document.getElementById('sessionForm').addEventListener('submit', async function
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         });
-
+        if(!response.ok){
+            throw new Error(`Server error: ${response.status}`);
+        }
         const result = await response.json();
 
         let sessionDateText = new Date(result.sessionDate).toLocaleString("de-DE", {
@@ -149,11 +151,13 @@ document.getElementById('sessionForm').addEventListener('submit', async function
         document.getElementById('cashOutResult').textContent = `${round(result.cashOut)} $`;
 
         const profitLabel = document.getElementById('profitResult');
-        document.getElementById('profitResult').textContent = `${round(result.profit)} $`;
+        profitLabel.textContent = `${round(result.profit)} $`;
         colorProfit(result.profit, profitLabel);
 
         loadStats();
         loadHistory();
+        document.getElementById('sessionForm').reset();
+        setCurrentDate();
     } catch (err) {
         document.getElementById('resultError').textContent = 'Error: ' + err;
     }
@@ -165,10 +169,13 @@ document.getElementById('buyInHead').addEventListener('click', ()=>sortHistory("
 document.getElementById('cashOutHead').addEventListener('click', ()=>sortHistory("cashOut"));
 document.getElementById('profitHead').addEventListener('click', ()=>sortHistory("profit"));
 
-loadStats();
-loadHistory();
-
 document.addEventListener('DOMContentLoaded', () => {
+    setCurrentDate()
+    loadStats();
+    loadHistory();
+});
+
+function setCurrentDate(){
     const now = new Date();
     const year = now.getFullYear();
     const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -177,4 +184,4 @@ document.addEventListener('DOMContentLoaded', () => {
     const minutes = String(now.getMinutes()).padStart(2, '0');
 
     document.getElementById('sessionDate').value = `${year}-${month}-${day}T${hours}:${minutes}`;
-});
+}
