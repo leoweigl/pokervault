@@ -1,6 +1,6 @@
 let historyResult;
-let currentSortColumn = null;
-let sortAscending = true;
+let currentSortColumn = 'dateHead';
+let sortAscending = false;
 
 const columns = {
     "dateHead": "Date",
@@ -33,6 +33,7 @@ async function loadHistory(){
         const historyResponse = await fetch('api/sessions');
         historyResult = await historyResponse.json();
         renderHistory(historyResult);
+        applySorting(currentSortColumn);
     } catch (err) {
         document.getElementById('historyError').textContent = 'Error: ' + err;
     }
@@ -48,13 +49,19 @@ function renderHistory(data){
             timeStyle: 'short'
         });
         table.innerHTML +=
-            `<tr>
+            `<tr data-id="${r.id}">
                     <td>${sessionDateText}</td>
                     <td>${r.gameType}</td>
                     <td>${round(r.buyIn)} $</td>
                     <td>${round(r.cashOut)} $</td>
                     <td>${round(r.profit)} $</td>
-                </tr>`
+                    <td class="actions-cell">
+                        <button class="delete-btn action-button button" data-id="${r.id}">Delete</button>
+                    </td>
+                    <td class="actions-cell">
+                        <button class="edit-btn action-button button" data-id="${r.id}">Edit</button>
+                    </td>
+                </tr>`;
     }
 }
 
@@ -83,6 +90,10 @@ function sortHistory(sortValue){
         sortAscending = true;
         currentSortColumn = sortValue;
     }
+    applySorting(sortValue);
+}
+
+function applySorting(sortValue){
     let direction = sortAscending ? 1 : -1;
 
     switch (sortValue){
@@ -119,7 +130,68 @@ function updateSortIndicators(sortValue){
     }
 }
 
-document.getElementById('sessionForm').addEventListener('submit', async function(e){
+document.getElementById('sessionForm').addEventListener('submit', e => saveData(e));
+Object.keys(columns).forEach(id => {
+    document.getElementById(id).addEventListener('click', () => sortHistory(id));
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    setCurrentDate()
+    loadStats();
+    loadHistory();
+    document.getElementById('historyTableBody').addEventListener('click', function(e){
+        const deleteBtn = e.target.closest('.delete-btn');
+        if(deleteBtn){
+            deleteSession(deleteBtn.dataset.id);
+            return;
+        }
+
+        const editBtn = e.target.closest('.edit-btn');
+        if(editBtn){
+            const editId = Number(editBtn.dataset.id);
+            startEdit(editId);
+            return;
+        }
+
+        const cancelBtn = e.target.closest('.cancel-btn');
+        if (cancelBtn) {
+            cancelEdit();
+            return;
+        }
+
+        const saveBtn = e.target.closest('.save-btn');
+        if(saveBtn){
+            saveEdit(saveBtn.dataset.id);
+        }
+    });
+});
+
+function setCurrentDate(){
+    document.getElementById('sessionDate').value = stringifyDate(new Date());
+}
+function stringifyDate(date){
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
+
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+async function deleteSession(id){
+    if(confirm("Do you really wanna delete this Session?")){
+        const response = await fetch(`/api/sessions/${id}`, {
+            method: 'DELETE'
+        });
+        if (response.ok){
+            loadStats();
+            loadHistory();
+        }
+    }
+}
+
+async function saveData(e, id){
     e.preventDefault();
 
     const data = {
@@ -161,26 +233,49 @@ document.getElementById('sessionForm').addEventListener('submit', async function
     } catch (err) {
         document.getElementById('resultError').textContent = 'Error: ' + err;
     }
-});
+}
 
-Object.keys(columns).forEach(id => {
-    document.getElementById(id).addEventListener('click', () => sortHistory(id));
-});
+async function saveEdit(id){
+    const row = document.querySelector(`tr[data-id="${id}"]`);
+    const data = {
+        sessionDate: row.querySelector('.edit-date').value,
+        gameType: row.querySelector('.edit-game-type').value.toUpperCase(),
+        buyIn: parseFloat(row.querySelector('.edit-buy-in').value),
+        cashOut: parseFloat(row.querySelector('.edit-cash-out').value)
+    };
 
-document.addEventListener('DOMContentLoaded', () => {
-    setCurrentDate()
-    loadStats();
-    loadHistory();
-    updateSortIndicators(null);
-});
+    try {
+        const response = await fetch(`/api/sessions/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if(!response.ok){
+            throw new Error(`Server error: ${response.status}`);
+        }
+        loadStats();
+        loadHistory();
+    } catch (err) {
+        alert(err);
+    }
+}
 
-function setCurrentDate(){
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
+function startEdit(id){
+    let session = historyResult.find(s => s.id === id);
+    document.querySelector(`tr[data-id="${id}"]`).innerHTML = `
+        <td><input type="datetime-local" class="edit-date edit-input" value="${session.sessionDate.slice(0, 16)}"></td>
+        <td><input type="text" class="edit-game-type edit-input" value="${session.gameType}"></td>
+        <td><input type="number" class="edit-buy-in edit-input" min="0" step="0.01" value="${session.buyIn}"></td>
+        <td><input type="number" class="edit-cash-out edit-input" min="0" step="0.01" value="${session.cashOut}"></td>
+        <td></td>
+        <td class="actions-cell">
+            <button class="save-btn action-button button" data-id="${id}">Save</button>
+        </td>
+        <td class="actions-cell">
+            <button class="cancel-btn action-button button" data-id="${id}">Cancel</button>
+        </td>`;
+}
 
-    document.getElementById('sessionDate').value = `${year}-${month}-${day}T${hours}:${minutes}`;
+function cancelEdit(){
+    renderHistory(historyResult);
 }

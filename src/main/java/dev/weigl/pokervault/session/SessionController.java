@@ -1,13 +1,14 @@
 package dev.weigl.pokervault.session;
 
 import jakarta.validation.Valid;
-import org.springframework.cglib.core.Local;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/sessions")
@@ -78,5 +79,33 @@ public class SessionController {
             chartDataList.add(data);
         }
         return chartDataList;
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id){
+        Optional<Session> session = repository.findById(id);
+        if (session.isPresent()){
+            repository.deleteById(id);
+            return ResponseEntity.noContent().build();
+        }else{
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<SessionResponse> update(@PathVariable Long id, @RequestBody @Valid SessionCreateRequest request){
+        Optional<Session> session = repository.findById(id);
+
+        if (session.isPresent()){
+            Session s = session.get();
+            s.setSessionDate(request.getSessionDate());
+            s.setGameType(request.getGameType());
+            s.setBuyIn(request.getBuyIn());
+            s.setCashOut(request.getCashOut());
+            repository.save(s);
+            return ResponseEntity.ok(new SessionResponse(s));
+        }else{
+            return ResponseEntity.notFound().build();
+        }
     }
 }

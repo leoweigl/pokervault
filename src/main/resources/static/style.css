@@ -60,27 +60,31 @@ body::before {
 nav{
     text-align: right;
 }
-.navButton{
-    display: inline-block;
-    background-color: rgba(0, 0, 0, 0.25);
-    font-size: clamp(0.8rem, 1.75vw, 1.2rem);
-    text-decoration: none;
+.button{
     color: rgba(255, 255, 255);
-    transition: all 0.2s ease;
-    padding: .25rem clamp(1rem, 2vw, 2rem);
     text-transform: lowercase;
-    transform-origin: center;
-    will-change: transform;
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    background-color: rgba(0, 0, 0, 0.25);
     border-radius: clamp(0.75rem, .75vw, 1rem);
     box-shadow: var(--shadow-black-light);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    transform-origin: center;
+    will-change: transform;
+    transition: all 0.2s ease;
 }
-.navButton:hover{
+
+.navButton{
+    padding: .25rem clamp(1rem, 2vw, 2rem);
+    display: inline-block;
+    font-size: clamp(0.8rem, 1.75vw, 1.2rem);
+    text-decoration: none;
+}
+.button:hover{
     color: var(--highlight-color);
     background-color: rgba(0, 0, 0, 0.4);
     border: 2px solid rgba(255, 255, 255, 0.5);
+    cursor: pointer;
 }
-.navButton:active{
+.button:active{
     color: var(--highlight-color);
     transform: translateY(0) scale(0.97);
 }
@@ -301,12 +305,12 @@ table {
     background-color: var(--table-head-color);
     box-shadow: 0 2px 0 0 #8e9096;
 }
-td {
+td:not(.actions-cell){
     padding: 12px;
     text-align: left;
     border-bottom: 1px solid var(--table-border-color);
 }
-th {
+th:not(.no-sort){
     padding: 12px;
     text-align: left;
     font-weight: 500;
@@ -314,15 +318,41 @@ th {
     font-size: .9rem;
     letter-spacing: 1px;
 }
-.history-wrapper table th:hover{
+.history-wrapper table th:hover:not(.no-sort){
     color: var(--highlight-color);
     cursor: pointer;
     background-color: #213232;
 }
+.no-sort{
+    padding: 0;
+}
 tr:hover{
     background-color: rgba(255, 255, 255, 0.05);
 }
-
+.action-button{
+    border: 2px solid transparent;
+    text-transform: uppercase;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 4px 16px;
+    background-color: rgba(56, 56, 56, 0.18);
+    /*box-shadow: none;*/
+}
+.actions-cell{
+    width: 1%;
+    padding: 8px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--table-border-color);
+}
+.edit-input{
+    font-family: inherit;
+    font-size: inherit;
+    border: 2px solid var(--white-5);
+    color: inherit;
+    background-color: transparent;
+    box-shadow: var(--shadow-black-light);
+}
 .footer {
     margin-top: 48px;
     padding-top: 12px;
@@ -348,12 +378,6 @@ tr:hover{
 
     display: grid;
     grid-template-columns: 1fr auto;
-
-    transition: 0.15s ease;
-}
-.stat-item:hover{
-    margin-left: .65rem;
-    margin-right: -.65rem;
 }
 .stat-value{
     display: flex;
