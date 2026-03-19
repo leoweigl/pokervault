@@ -120,7 +120,6 @@ h2 {
 .dashboardContainer{
     position: relative;
     z-index: 10;
-    font-size: 18px;
     background: var(--gradient-dashboard);
     border: 2px solid var(--white-5);
     border-radius: 28px;
@@ -285,6 +284,8 @@ input[type="number"]{
 .breakeven{
     color: var(--breakeven-color);
 }
+
+/* --- SESSION HISTORY & TABLE --- */
 .history-wrapper{
     width: 90%;
     margin-inline: auto;
@@ -292,8 +293,14 @@ input[type="number"]{
     max-height: 60vh;
     overflow-y: auto;
 }
+.table-container{
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
 table {
+    table-layout: fixed;
     width: 100%;
+    min-width: 1050px;
     margin-inline: auto;
     border-collapse: collapse;
     margin-top: 10px;
@@ -304,8 +311,10 @@ table {
     z-index: 1;
     background-color: var(--table-head-color);
     box-shadow: 0 2px 0 0 #8e9096;
+    height: 44px;
 }
 td:not(.actions-cell){
+    font-size: inherit;
     padding: 12px;
     text-align: left;
     border-bottom: 1px solid var(--table-border-color);
@@ -326,7 +335,7 @@ th:not(.no-sort){
 .no-sort{
     padding: 0;
 }
-tr:hover{
+tr:hover:not(.edit-tr){
     background-color: rgba(255, 255, 255, 0.05);
 }
 .action-button{
@@ -338,9 +347,10 @@ tr:hover{
     padding: 4px 16px;
     background-color: rgba(56, 56, 56, 0.18);
     /*box-shadow: none;*/
+    width: 88px;
 }
 .actions-cell{
-    width: 1%;
+    width: clamp(120px, 6vw, 160px);
     padding: 8px 12px;
     text-align: center;
     border-bottom: 1px solid var(--table-border-color);
@@ -348,11 +358,39 @@ tr:hover{
 .edit-input{
     font-family: inherit;
     font-size: inherit;
-    border: 2px solid var(--white-5);
-    color: inherit;
+    outline: none;
+    border: none;
+    padding: 0;
+    margin: 0;
     background-color: transparent;
-    box-shadow: var(--shadow-black-light);
+    color: white;
 }
+.edit-input:focus{
+    color: #00ff80;
+}
+.edit-tr{
+    box-shadow: inset 3px 0 0 var(--highlight-color);
+    background-color: var(--primary-color-dark);
+}
+.edit-tr td:hover input{
+    color: #00ff80;
+}
+.table-container table:has(.edit-tr) tr:not(.edit-tr, thead){
+    opacity: 0.15;
+}
+.passive-cell{
+    color: rgba(255, 255, 255, 0.25);
+}
+.currency-td{
+    width: clamp(120px, 10vw, 240px);
+}
+.date-td{
+    width: clamp(240px, 16vw, 350px);
+}
+.text-td{
+    width: clamp(120px, 10vw, 220px);
+}
+
 .footer {
     margin-top: 48px;
     padding-top: 12px;
@@ -449,12 +487,7 @@ tr:hover{
         grid-template-columns: 1fr;
     }
     .history-wrapper {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
         width: 100%;
-    }
-    table {
-        min-width: 600px;
     }
     .outerDashboard {
         width: 100%;

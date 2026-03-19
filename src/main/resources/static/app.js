@@ -50,11 +50,11 @@ function renderHistory(data){
         });
         table.innerHTML +=
             `<tr data-id="${r.id}">
-                    <td>${sessionDateText}</td>
-                    <td>${r.gameType}</td>
-                    <td>${round(r.buyIn)} $</td>
-                    <td>${round(r.cashOut)} $</td>
-                    <td>${round(r.profit)} $</td>
+                    <td class="date-td">${sessionDateText}</td>
+                    <td class="text-td">${r.gameType}</td>
+                    <td class="currency-td">${round(r.buyIn)} $</td>
+                    <td class="currency-td">${round(r.cashOut)} $</td>
+                    <td class="currency-td">${round(r.profit)} $</td>
                     <td class="actions-cell">
                         <button class="delete-btn action-button button" data-id="${r.id}">Delete</button>
                     </td>
@@ -262,12 +262,13 @@ async function saveEdit(id){
 
 function startEdit(id){
     let session = historyResult.find(s => s.id === id);
+    document.querySelector(`tr[data-id="${id}"]`).classList.add("edit-tr");
     document.querySelector(`tr[data-id="${id}"]`).innerHTML = `
-        <td><input type="datetime-local" class="edit-date edit-input" value="${session.sessionDate.slice(0, 16)}"></td>
-        <td><input type="text" class="edit-game-type edit-input" value="${session.gameType}"></td>
-        <td><input type="number" class="edit-buy-in edit-input" min="0" step="0.01" value="${session.buyIn}"></td>
-        <td><input type="number" class="edit-cash-out edit-input" min="0" step="0.01" value="${session.cashOut}"></td>
-        <td></td>
+        <td class="date-td"><input type="datetime-local" class="edit-date edit-input" value="${session.sessionDate.slice(0, 16)}"></td>
+        <td class="text-td"><input type="text" class="edit-game-type edit-input" value="${session.gameType}"></td>
+        <td class="currency-td"><input type="number" class="edit-buy-in edit-input" min="0" step="0.01" value="${session.buyIn}"></td>
+        <td class="currency-td"><input type="number" class="edit-cash-out edit-input" min="0" step="0.01" value="${session.cashOut}"></td>
+        <td class="passive-cell currency-td">${round(session.profit)} $</td>
         <td class="actions-cell">
             <button class="save-btn action-button button" data-id="${id}">Save</button>
         </td>
