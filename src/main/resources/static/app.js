@@ -1,6 +1,7 @@
 let historyResult;
 let currentSortColumn = 'dateHead';
 let sortAscending = false;
+let editing = false;
 
 const columns = {
     "dateHead": "Date",
@@ -236,6 +237,7 @@ async function saveData(e, id){
 }
 
 async function saveEdit(id){
+    editing = false;
     const row = document.querySelector(`tr[data-id="${id}"]`);
     const data = {
         sessionDate: row.querySelector('.edit-date').value,
@@ -261,6 +263,9 @@ async function saveEdit(id){
 }
 
 function startEdit(id){
+    if(editing){
+      cancelEdit();
+    }
     let session = historyResult.find(s => s.id === id);
     document.querySelector(`tr[data-id="${id}"]`).classList.add("edit-tr");
     document.querySelector(`tr[data-id="${id}"]`).innerHTML = `
@@ -275,8 +280,10 @@ function startEdit(id){
         <td class="actions-cell">
             <button class="cancel-btn action-button button" data-id="${id}">Cancel</button>
         </td>`;
+    editing = true;
 }
 
 function cancelEdit(){
+    editing = false;
     renderHistory(historyResult);
 }

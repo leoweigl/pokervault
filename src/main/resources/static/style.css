@@ -60,22 +60,29 @@ body::before {
 nav{
     text-align: right;
 }
+
+/* --------------- BUTTONS --------------- */
 .button{
     color: rgba(255, 255, 255);
-    text-transform: lowercase;
-    background-color: rgba(0, 0, 0, 0.25);
-    border-radius: clamp(0.75rem, .75vw, 1rem);
+    /*background-color: rgba(0, 0, 0, 0.25);*/
+    background-color: rgba(56, 56, 56, 0.18);
     box-shadow: var(--shadow-black-light);
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    /*border: 2px solid rgba(255, 255, 255, 0.25);*/
+    border: 2px solid transparent;
     transform-origin: center;
     will-change: transform;
     transition: all 0.2s ease;
+    text-transform: uppercase;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 4px 16px;
 }
-
+.action-button{
+    width: 88px;
+}
 .navButton{
-    padding: .25rem clamp(1rem, 2vw, 2rem);
     display: inline-block;
-    font-size: clamp(0.8rem, 1.75vw, 1.2rem);
     text-decoration: none;
 }
 .button:hover{
@@ -88,6 +95,8 @@ nav{
     color: var(--highlight-color);
     transform: translateY(0) scale(0.97);
 }
+
+
 h1 {
     font-size: clamp(1.8rem, 4vw, 2.5rem);
     text-shadow: 8px 8px 12px black;
@@ -338,17 +347,7 @@ th:not(.no-sort){
 tr:hover:not(.edit-tr){
     background-color: rgba(255, 255, 255, 0.05);
 }
-.action-button{
-    border: 2px solid transparent;
-    text-transform: uppercase;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 4px 16px;
-    background-color: rgba(56, 56, 56, 0.18);
-    /*box-shadow: none;*/
-    width: 88px;
-}
+
 .actions-cell{
     width: clamp(120px, 6vw, 160px);
     padding: 8px 12px;
