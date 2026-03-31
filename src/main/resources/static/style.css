@@ -306,7 +306,7 @@ input[type="number"]{
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
-table {
+.history-table {
     table-layout: fixed;
     width: 100%;
     min-width: 1050px;
@@ -322,7 +322,7 @@ table {
     box-shadow: 0 2px 0 0 #8e9096;
     height: 44px;
 }
-td:not(.actions-cell){
+.history-table td:not(.actions-cell){
     font-size: inherit;
     padding: 12px;
     text-align: left;
@@ -344,8 +344,50 @@ th:not(.no-sort){
 .no-sort{
     padding: 0;
 }
-tr:hover:not(.edit-tr){
+.history-table tr:hover:not(.edit-tr){
     background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- RANGE TABLE --- */
+.range-table{
+    /*width: 80%;*/
+    margin-inline: auto;
+    margin-top: 10px;
+    padding: .5rem;
+    border-collapse: separate;
+    border-spacing: 4px;
+    border-radius: 24px;
+    border: 3px outset var(--white-5);
+}
+.range-table td{
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 1rem;
+    padding: 8px;
+    text-align: center;
+}
+.range-table td:hover{
+    border: 2px solid var(--highlight-color);
+    cursor: pointer;
+    color: inherit;
+}
+.pairs{
+    background-color: rgba(204, 204, 204, 0.25);
+}
+.suited{
+    background-color: rgba(204, 204, 204, 0.25);
+}
+.offsuit{
+    background-color: rgba(204, 204, 204, 0.25);
+}
+.raise{
+    background-color: rgb(255, 96, 46);
+}
+.call{
+    background-color: rgba(73, 70, 255);
+}
+.fold{
+    background-color: rgb(73, 62, 58);
 }
 
 .actions-cell{
