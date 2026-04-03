@@ -2,21 +2,38 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Ranger Builder</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="page">
     <nav>
         <a href="index.html" class="navButton button">Back to Dashboard</a>
+        <a href="statistics.html" class="navButton button">📊 View Statistics</a>
     </nav>
     <h1>Range Builder</h1>
-    <select id="position"></select>
-    <span id="rangePercent"></span>
-    <table class="range-table">
-        <tbody id="table"></tbody>
-    </table>
+    <div class="outerDashboard">
+        <div class="range-info">
+            <select class="position-select" id="position"></select>
+            <span class="range-percent-span" id="rangePercent"></span>
+        </div>
+        <div class="table-with-index">
+            <div class="range-index-div">
+                <span>Raise</span> <span>=</span> <span class="range-index-span raise"></span>
+                <span>Call</span>  <span>=</span> <span class="range-index-span call"></span>
+                <span>Fold</span>  <span>=</span> <span class="range-index-span fold"></span>
+            </div>
+            <table class="range-table">
+                <tbody id="table"></tbody>
+            </table>
+        </div>
+    </div>
     <script src="ranges.js"></script>
+    <footer class="footer">
+        Pokervault Application • v0.0.0
+    </footer>
 </div>
 
 </body>
