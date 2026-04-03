@@ -53,6 +53,48 @@ document.querySelector('#position').addEventListener("change", (e) => {
     renderClassList();
 
 });
+document.querySelector('#saveRange').addEventListener("click", saveRange);
+document.querySelector('#loadRange').addEventListener("click", loadRange);
+
+async function saveRange(){
+    const range = JSON.stringify(allRanges[currentPosition]);
+    try{
+        const response = await fetch('/api/ranges', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ "position": currentPosition, "rangeData": range})
+        });
+        if(!response.ok) {
+            throw new Error(`Server error: ${response.status}`);
+        }
+    } catch (err){
+        showError(err);
+    }
+}
+
+function showError(msg){
+    const e1 = document.querySelector('#rangeError');
+    e1.textContent = 'Error: ' + msg;
+    e1.classList.add('visible');
+    setTimeout(() => e1.classList.remove('visible'), 3000);
+}
+
+async function loadRange(){
+    try{
+        const response = await fetch(`/api/ranges/${currentPosition}`, {
+            method: 'GET'
+        });
+        if(response.ok){
+            const text = await response.text();
+            allRanges[currentPosition] = JSON.parse(text);
+            renderClassList();
+        }else if(response.status === 404){
+            showError('No saved range found for ' + currentPosition);
+        }
+    }catch(err){
+        showError(err);
+    }
+}
 
 function renderClassList(){
     document.querySelectorAll('[data-hand]').forEach(td => {

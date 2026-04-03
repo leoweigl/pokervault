@@ -16,14 +16,26 @@
     <h1>Range Builder</h1>
     <div class="outerDashboard">
         <div class="range-info">
-            <select class="position-select" id="position"></select>
-            <span class="range-percent-span" id="rangePercent"></span>
+            <div>
+                <select class="position-select" id="position"></select>
+                <span class="range-percent-span" id="rangePercent"></span>
+            </div>
+            <div>
+                <span class="game-state-info">RFI</span>
+            </div>
         </div>
         <div class="table-with-index">
-            <div class="range-index-div">
-                <span>Raise</span> <span>=</span> <span class="range-index-span raise"></span>
-                <span>Call</span>  <span>=</span> <span class="range-index-span call"></span>
-                <span>Fold</span>  <span>=</span> <span class="range-index-span fold"></span>
+            <div class="index-with-buttons">
+                <div class="range-index-div">
+                    <span>Raise</span> <span>=</span> <span class="range-index-span raise"></span>
+                    <span>Call</span>  <span>=</span> <span class="range-index-span call"></span>
+                    <span>Fold</span>  <span>=</span> <span class="range-index-span fold"></span>
+                </div>
+                <div class="button-container">
+                    <button id="saveRange" class="button">Save Range</button>
+                    <button id="loadRange" class="button">Load Range</button>
+                </div>
+                <span id="rangeError" class="error-span"></span>
             </div>
             <table class="range-table">
                 <tbody id="table"></tbody>

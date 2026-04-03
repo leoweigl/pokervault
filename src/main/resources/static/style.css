@@ -413,12 +413,16 @@ th:not(.no-sort){
     text-transform: uppercase;
     margin-bottom: 0;
 }
-/*.range-info{*/
-/*    display: flex;*/
-/*    align-items: center;*/
-/*    justify-content: space-evenly;*/
-/*    flex-wrap: wrap;*/
-/*}*/
+.range-info{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+}
+.game-state-info{
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 8px black;
+}
 .range-index-span{
     display: inline-block;
     width: 64px;
@@ -450,6 +454,26 @@ th:not(.no-sort){
     gap: 20px;
     align-items: center;
     justify-content: center;
+}
+.button-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.index-with-buttons{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+.error-span{
+    display: none;
+    font-size: 0.9em;
+    color: var(--loss-color);
+    transition: opacity 0.15s ease;
+}
+.error-span.visible{
+    display: block;
 }
 
 .actions-cell{
