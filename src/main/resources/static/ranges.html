@@ -31,10 +31,21 @@
                     <span>Call</span>  <span>=</span> <span class="range-index-span call"></span>
                     <span>Fold</span>  <span>=</span> <span class="range-index-span fold"></span>
                 </div>
-                <div class="button-container">
-                    <button id="saveRange" class="button">Save Range</button>
-                    <button id="loadRange" class="button">Load Range</button>
+                <div class="range-actions-container">
+                    <p>Current Range Actions</p>
+                    <div class="button-container">
+                        <button id="saveRange" class="button range-button">Save Range</button>
+                        <button id="loadRange" class="button range-button">Load Range</button>
+                    </div>
                 </div>
+                <div class="range-actions-container">
+                    <p>All Ranges Actions</p>
+                    <div class="button-container">
+                        <button id="saveAllRanges" class="button range-button">Save All</button>
+                        <button id="loadAllRanges" class="button range-button">Load All</button>
+                    </div>
+                </div>
+
                 <span id="rangeError" class="error-span"></span>
             </div>
             <table class="range-table">
