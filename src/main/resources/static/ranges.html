@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Ranger Builder</title>
+    <title>Range Builder</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 </head>
@@ -31,9 +31,19 @@
                     <span>Call</span>  <span>=</span> <span class="range-index-span call"></span>
                     <span>Fold</span>  <span>=</span> <span class="range-index-span fold"></span>
                 </div>
-                <div class="button-container">
-                    <button id="saveRange" class="button">Save Range</button>
-                    <button id="loadRange" class="button">Load Range</button>
+                <div class="range-actions-container">
+                    <p>Current Range Actions</p>
+                    <div class="button-container">
+                        <button id="saveRange" class="button range-button">Save Range</button>
+                        <button id="loadRange" class="button range-button">Load Range</button>
+                    </div>
+                </div>
+                <div class="range-actions-container">
+                    <p>All Ranges Actions</p>
+                    <div class="button-container">
+                        <button id="saveAllRanges" class="button range-button">Save All</button>
+                        <button id="loadAllRanges" class="button range-button">Load All</button>
+                    </div>
                 </div>
                 <span id="rangeMsg" class="msg-span"></span>
             </div>
@@ -42,11 +52,10 @@
             </table>
         </div>
     </div>
-    <script src="ranges.js"></script>
     <footer class="footer">
         Pokervault Application • v0.0.0
     </footer>
 </div>
-
+<script src="ranges.js"></script>
 </body>
 </html>
