@@ -66,17 +66,29 @@ async function saveRange(){
         });
         if(!response.ok) {
             throw new Error(`Server error: ${response.status}`);
+        }else{
+            showMsg(`Successfully saved Range for ${currentPosition}`, false);
         }
     } catch (err){
-        showError(err);
+        showMsg(err, true);
     }
 }
 
-function showError(msg){
-    const e1 = document.querySelector('#rangeError');
-    e1.textContent = 'Error: ' + msg;
+function showMsg(msg, error){
+    const e1 = document.querySelector('#rangeMsg');
+    if(error){
+        e1.textContent = 'Error: ' + msg;
+        e1.classList.add('error-msg');
+    }else{
+        e1.textContent = msg;
+        e1.classList.add('success-msg');
+    }
     e1.classList.add('visible');
-    setTimeout(() => e1.classList.remove('visible'), 3000);
+    setTimeout(() => {
+        e1.classList.remove('visible');
+        e1.classList.remove('error-msg');
+        e1.classList.remove('success-msg');
+    }, 3000);
 }
 
 async function loadRange(){
@@ -89,10 +101,10 @@ async function loadRange(){
             allRanges[currentPosition] = JSON.parse(text);
             renderClassList();
         }else if(response.status === 404){
-            showError('No saved range found for ' + currentPosition);
+            showMsg('No saved range found for ' + currentPosition);
         }
     }catch(err){
-        showError(err);
+        showMsg(err, true);
     }
 }
 

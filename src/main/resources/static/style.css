@@ -466,16 +466,21 @@ th:not(.no-sort){
     gap: 20px;
     align-items: center;
 }
-.error-span{
+.msg-span{
+    text-align: center;
     display: none;
     font-size: 0.9em;
-    color: var(--loss-color);
     transition: opacity 0.15s ease;
 }
-.error-span.visible{
+.msg-span.visible{
     display: block;
 }
-
+.msg-span.error-msg{
+    color: var(--loss-color);
+}
+.msg-span.success-msg{
+    color: var(--win-color);
+}
 .actions-cell{
     width: clamp(120px, 6vw, 160px);
     padding: 8px 12px;
