@@ -53,25 +53,37 @@ document.querySelector('#position').addEventListener("change", (e) => {
     renderClassList();
 
 });
-document.querySelector('#saveRange').addEventListener("click", saveRange);
+document.querySelector('#saveRange').addEventListener("click", () => saveRange(currentPosition, true));
 document.querySelector('#loadRange').addEventListener("click", () => loadRange(currentPosition, true));
+document.querySelector('#saveAllRanges').addEventListener("click", saveAllRanges);
 document.querySelector('#loadAllRanges').addEventListener("click", loadAllRanges);
 
-async function saveRange(){
-    const range = JSON.stringify(allRanges[currentPosition]);
+async function saveRange(p, showFeedback){
+    const range = JSON.stringify(allRanges[p]);
     try{
         const response = await fetch('/api/ranges', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ "position": currentPosition, "rangeData": range})
+            body: JSON.stringify({ "position": p, "rangeData": range})
         });
         if(!response.ok) {
             throw new Error(`Server error: ${response.status}`);
-        }else{
-            showMsg(`Successfully saved Range for ${currentPosition}`, false);
+        }else if(showFeedback){
+            showMsg(`Successfully saved Range for ${p}`, false);
         }
     } catch (err){
-        showMsg(err, true);
+        if (showFeedback) showMsg(err, true);
+        else throw err;
+    }
+}
+
+async function saveAllRanges(){
+    const results= await Promise.allSettled(positions.map(p => saveRange(p, false)));
+    const failed = results.filter(r => r.status === 'rejected').length;
+    if (failed > 0){
+        showMsg(`Failed to save ${failed} of ${positions.length} ranges`, true);
+    }else{
+        showMsg('Successfully saved all ranges', false);
     }
 }
 
@@ -89,7 +101,7 @@ function showMsg(msg, error){
         e1.classList.remove('visible');
         e1.classList.remove('error-msg');
         e1.classList.remove('success-msg');
-    }, 3000);
+    }, 10000);
 }
 
 async function loadRange(p, render){
@@ -102,7 +114,7 @@ async function loadRange(p, render){
             allRanges[p] = JSON.parse(text);
             if(render) renderClassList();
         }else if(response.status === 404){
-            showMsg('No saved range found for ' + currentPosition);
+            showMsg('No saved range found for ' + p, true);
         }
     }catch(err){
         showMsg(err, true);

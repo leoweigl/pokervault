@@ -14,38 +14,56 @@
         <a href="statistics.html" class="navButton button">📊 View Statistics</a>
     </nav>
     <h1>Range Builder</h1>
-    <div class="outerDashboard">
-        <div class="range-info">
+    <div class="range-builder">
+        <div class="range-builder__header">
             <div>
                 <select class="position-select" id="position"></select>
-                <span class="range-percent-span" id="rangePercent"></span>
+                <span id="rangePercent"></span>
             </div>
             <div>
-                <span class="game-state-info">RFI</span>
+                <span class="range-builder__game-state">RFI</span>
             </div>
         </div>
-        <div class="table-with-index">
-            <div class="index-with-buttons">
-                <div class="range-index-div">
-                    <span>Raise</span> <span>=</span> <span class="range-index-span raise"></span>
-                    <span>Call</span>  <span>=</span> <span class="range-index-span call"></span>
-                    <span>Fold</span>  <span>=</span> <span class="range-index-span fold"></span>
+        <div class="range-builder__body">
+            <div class="range-builder__sidebar">
+                <div class="range-legend">
+                    <span>Raise</span> <span>=</span> <span class="range-legend__color raise"></span>
+                    <span>Call</span>  <span>=</span> <span class="range-legend__color call"></span>
+                    <span>Fold</span>  <span>=</span> <span class="range-legend__color fold"></span>
                 </div>
-                <div class="range-actions-container">
-                    <p>Current Range Actions</p>
-                    <div class="button-container">
-                        <button id="saveRange" class="button range-button">Save Range</button>
-                        <button id="loadRange" class="button range-button">Load Range</button>
+                <div class="range-actions">
+                    <p>
+                        <span class="label-desktop">Current Range Actions</span>
+                        <span class="label-mobile">Current</span>
+                    </p>
+                    <div class="range-actions__buttons">
+                        <button id="saveRange" class="button range-actions__button">
+                            <span class="label-desktop">Save Range</span>
+                            <span class="label-mobile">Save</span>
+                        </button>
+                        <button id="loadRange" class="button range-actions__button">
+                            <span class="label-desktop">Load Range</span>
+                            <span class="label-mobile">Load</span>
+                        </button>
                     </div>
                 </div>
-                <div class="range-actions-container">
-                    <p>All Ranges Actions</p>
-                    <div class="button-container">
-                        <button id="saveAllRanges" class="button range-button">Save All</button>
-                        <button id="loadAllRanges" class="button range-button">Load All</button>
+                <div class="range-actions">
+                    <p>
+                        <span class="label-desktop">All Ranges Actions</span>
+                        <span class="label-mobile">All</span>
+                    </p>
+                    <div class="range-actions__buttons">
+                        <button id="saveAllRanges" class="button range-actions__button">
+                            <span class="label-desktop">Save All</span>
+                            <span class="label-mobile">Save</span>
+                        </button>
+                        <button id="loadAllRanges" class="button range-actions__button">
+                            <span class="label-desktop">Load All</span>
+                            <span class="label-mobile">Load</span>
+                        </button>
                     </div>
                 </div>
-                <span id="rangeMsg" class="msg-span"></span>
+                <span id="rangeMsg" class="range-builder__msg"></span>
             </div>
             <table class="range-table">
                 <tbody id="table"></tbody>
