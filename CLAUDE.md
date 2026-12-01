@@ -9,6 +9,7 @@ PokerVault — a poker session tracking and study tool.
 ## Tech Stack
 
 - **Backend**: Java 21 (`java.version` in pom.xml), Spring Boot 4.0.2, Spring Data JPA, Hibernate 7
+- **Boilerplate**: Lombok — generates accessors and injection constructors
 - **Database**: PostgreSQL (prod), H2 file-based (dev profile)
 - **Frontend**: Vanilla JS, HTML, CSS — static files served by Spring Boot
 - **Build**: Maven
@@ -23,6 +24,7 @@ PokerVault — a poker session tracking and study tool.
 - **Run tests**: `mvnw.cmd test`
 - **Run single test**: `mvnw.cmd test -Dtest=ClassName#methodName`
 - **H2 Console**: Available at http://localhost:8080/h2-console when running dev profile (file-based DB at `./data/pokervault`, data persists between restarts)
+- **Lombok annotation processor**: registered in `maven-compiler-plugin` / `<annotationProcessorPaths>` in `pom.xml`. Required, not optional — since JDK 23 javac no longer discovers processors from the classpath, and without that entry every Lombok-generated accessor fails to compile with "symbol not found". IDEs additionally need annotation processing enabled.
 
 ## Profiles
 
@@ -85,18 +87,40 @@ All code lives under `dev.weigl.pokervault` with feature-based packaging:
 - **No global error handling**: No `@ControllerAdvice` or `@ExceptionHandler` — validation errors return Spring's default error response.
 - **Range stored as JSON string**: The 13×13 grid state is serialized to a JSON string and stored in a TEXT column.
 - **Frontend fetches from `/api/*`**: Uses fetch API to call REST endpoints and renders results by manipulating the DOM directly.
+- **Lombok for accessors**: Getters, setters and injection constructors come from Lombok annotations, not hand-written code. Entities use field-level `@Setter` so `id` stays Hibernate-managed, and avoid `@Data` / `@EqualsAndHashCode` (they break on lazy proxies and generated ids). Methods carrying logic stay hand-written — `Session`'s validating constructor, the `UNKNOWN` fallback in `SessionCreateRequest.setGameType()`, and the computed `getProfit()` / `getResult()`; Lombok skips any member that already exists.
 
 ## Documentation
 
 - `README.md` — public project description (portfolio). Keep features, API table and setup steps in sync when changing endpoints or setup.
 - `docs/screenshots/` — `statistics.png`, `sessions.png`, `ranges.png`, referenced by the README. Retake when the UI changes noticeably.
-- Releases are marked with annotated Git tags (`vX.Y.Z`) matching `<version>` in `pom.xml`.
 
-## Working with Leonhard
+## Releases
 
-- This is a learning and portfolio project. Leonhard prefers explanations and guidance over ready-made solutions: explain the approach, point to the relevant files and concepts, and let him write the code — unless he explicitly asks you to implement something directly.
+SemVer, with `<version>` in `pom.xml` as the single source of truth — it is served at `/api/version` and shown in the footer.
+
+- Between releases the pom carries the next patch as `-SNAPSHOT` (e.g. `1.0.2-SNAPSHOT`), so a dev build never reports a release number in the footer. The number is only a placeholder; the real one (patch / minor / major) is decided when releasing.
+- Update `README.md` and the screenshots *before* tagging, so `git checkout vX.Y.Z` yields docs that match the code.
+
+Steps:
+
+1. Drop `-SNAPSHOT` in `pom.xml`, commit as `chore: set version to X.Y.Z`
+2. `mvnw.cmd clean package` — full build with tests on the release commit
+3. Annotated tag whose message is a real release note, not just the version:
+   `git tag -a vX.Y.Z -m "vX.Y.Z" -m "<what changed>"`
+4. Raise the pom to the next `-SNAPSHOT`, commit as `chore: bump version to X.Y.<Z+1>-SNAPSHOT`
+5. `git push origin main --follow-tags` — a plain `git push` leaves the tag behind
+6. `gh release create vX.Y.Z --notes-from-tag --verify-tag`
+
+Notes on step 6: it needs the GitHub CLI (`winget install GitHub.cli`, then `gh auth login`) — without it, publish the release through the GitHub web UI instead. Run it from the project directory — `--notes-from-tag` cannot be combined with `--repo`. `--verify-tag` stops gh from silently creating a missing tag on the default branch head. When backfilling an older release, add `--latest=false` so the newest release keeps the "Latest" badge.
+
+Releases carry no assets: the jar needs PostgreSQL and env vars, and Docker Compose is the deployment path.
+
+## Working Style
+
+- This is a learning and portfolio project. Prefer explanations and guidance over ready-made solutions: explain the approach, point to the relevant files and concepts, and let the developer write the code — unless they explicitly ask for a direct implementation.
 - Communicate in German; code, comments, commit messages and docs stay in English.
-- Commit messages: short imperative English, optional prefix like `docs:` / `fix:`.
+- Commit messages: short imperative English with a conventional prefix — `feat:` / `fix:` / `refactor:` / `docs:` / `chore:`.
+- Do not add co-author or tool-attribution trailers to commits.
 
 ## Known issues / ideas
 
