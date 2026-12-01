@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>dev.weigl</groupId>
 	<artifactId>pokervault</artifactId>
-	<version>1.0.3-SNAPSHOT</version>
+	<version>1.0.3</version>
 	<name>pokervault</name>
 	<description>Pokervault Bankroll Tracker</description>
 	<url>https://github.com/leoweigl/pokervault</url>
