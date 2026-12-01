@@ -1,6 +1,7 @@
 package dev.weigl.pokervault.session;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,13 +13,10 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/sessions")
+@RequiredArgsConstructor
 public class SessionController {
 
     private final SessionRepository repository;
-
-    public SessionController(SessionRepository repository){
-        this.repository = repository;
-    }
 
     @PostMapping
     public SessionResponse create(@RequestBody @Valid SessionCreateRequest request){

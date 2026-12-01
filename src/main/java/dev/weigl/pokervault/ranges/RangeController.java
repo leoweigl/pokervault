@@ -1,5 +1,6 @@
 package dev.weigl.pokervault.ranges;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -7,12 +8,9 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/ranges")
+@RequiredArgsConstructor
 public class RangeController {
     private final RangeRepository repository;
-
-    public RangeController(RangeRepository repository) {
-        this.repository = repository;
-    }
 
     @PostMapping
     public ResponseEntity<Range> save(@RequestBody Range request){
